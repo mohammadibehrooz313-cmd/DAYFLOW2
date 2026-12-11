@@ -1,374 +1,294 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f6f7fb">
-<title>DAYFLOW | برنامه‌ریز شخصی</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAYFLOW</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
---bg:#f6f7fb;--surface:#fff;--surface2:#f1f3f9;
---text:#20243a;--muted:#858ba3;--border:#e9ebf3;
---primary:#6c63e8;--primary-soft:#efedff;
---green:#21a67a;--green-soft:#e5f7ef;
---red:#e46b75;--red-soft:#fff0f1;
---shadow:0 8px 35px rgba(32,36,58,.045);
---radius:20px
+ --bg:#f5f6fa;--surface:#fff;--text:#202435;--muted:#85899b;
+ --line:#e9eaf0;--primary:#7165e3;--primary-soft:#efedff;
+ --green:#21a67a;--red:#e45d69;--orange:#e5a13c;
+ --shadow:0 8px 30px rgba(30,35,70,.05)
 }
 [data-theme="dark"]{
---bg:#151722;--surface:#202330;--surface2:#292c3b;
---text:#f0f1f8;--muted:#9a9fb5;--border:#303344;
---primary:#948bff;--primary-soft:#34304f;
---green:#55c99d;--green-soft:#253c36;
---red:#ff8991;--red-soft:#472c35;
---shadow:0 8px 35px rgba(0,0,0,.12)
+ --bg:#151720;--surface:#20232e;--text:#f1f2f8;--muted:#a1a5b5;
+ --line:#343744;--primary:#9a8eff;--primary-soft:#302d49;
+ --shadow:0 8px 30px rgba(0,0,0,.15)
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Vazirmatn",sans-serif;transition:.2s}
-button,input,textarea{font:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,sans-serif}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .app{display:flex;min-height:100vh}
-.sidebar{width:250px;flex-shrink:0;padding:30px 20px;background:var(--surface);border-left:1px solid var(--border);display:flex;flex-direction:column;gap:35px}
-.brand{display:flex;align-items:center;gap:12px;padding:0 8px}
-.brand-icon{width:43px;height:43px;border-radius:15px;background:var(--primary);color:white;display:grid;place-items:center}
-.brand-icon svg{width:25px;height:25px}
-.brand-name{font-size:21px;font-weight:800;letter-spacing:1px}
-.brand-sub{font-size:11px;color:var(--muted)}
-.nav-title{font-size:11px;color:var(--muted);padding:0 12px;margin-bottom:12px}
-.nav{display:flex;flex-direction:column;gap:7px}
-.nav button{display:flex;align-items:center;gap:13px;border:0;background:transparent;color:var(--muted);padding:13px 15px;border-radius:13px;text-align:right;width:100%}
-.nav button:hover{background:var(--surface2);color:var(--text)}
-.nav button.active{background:var(--primary-soft);color:var(--primary);font-weight:600}
-.nav button svg{width:19px;height:19px}
-.sidebar-bottom{margin-top:auto}
-.profile{display:flex;align-items:center;gap:12px;padding:14px;background:var(--surface2);border-radius:16px}
-.avatar{width:40px;height:40px;border-radius:13px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-weight:700}
-.profile small{color:var(--muted);display:block;font-size:11px}
-.main{flex:1;min-width:0;padding:32px 38px;max-width:1600px;margin:auto;width:100%}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px;gap:15px}
-.welcome h1{font-size:24px;margin:0 0 7px;font-weight:700}
-.welcome p{margin:0;color:var(--muted);font-size:13px}
-.top-actions{display:flex;gap:10px;align-items:center}
-.icon-btn{width:43px;height:43px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:14px;display:grid;place-items:center}
-.icon-btn:hover{border-color:var(--primary);color:var(--primary)}
-.date-pill{background:var(--surface);border:1px solid var(--border);padding:12px 16px;border-radius:14px;color:var(--muted);font-size:12px}
-.hero{background:linear-gradient(115deg,#7166e9,#8e7af2);border-radius:24px;padding:30px;color:white;position:relative;overflow:hidden;margin-bottom:25px}
-.hero:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;border:45px solid #ffffff12;left:-50px;top:-100px}
-.hero-content{position:relative;z-index:1}
-.hero h2{margin:0 0 9px;font-size:22px}
-.hero p{margin:0;color:#eeebff;font-size:13px}
-.progress-row{display:flex;align-items:center;gap:15px;margin-top:24px;max-width:420px}
-.progress-track{height:7px;background:#ffffff35;border-radius:20px;flex:1;overflow:hidden}
-.progress-fill{height:100%;background:#fff;border-radius:20px;width:0;transition:.3s}
-.progress-label{font-size:12px;white-space:nowrap}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:27px}
-.stat{padding:22px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
-.stat-top{display:flex;align-items:center;justify-content:space-between}
-.stat-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:14px}
-.purple{background:var(--primary-soft);color:var(--primary)}
-.green{background:var(--green-soft);color:var(--green)}
-.orange{background:#fff3e5;color:#e5a04d}
-.stat-num{font-size:27px;font-weight:700;margin-top:16px}
-.stat-label{font-size:12px;color:var(--muted);margin-top:3px}
-.content-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr);gap:22px}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:23px;box-shadow:var(--shadow);min-width:0}
-.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:10px}
-.panel-head h3{margin:0;font-size:16px}
-.text-btn{border:0;background:transparent;color:var(--primary);font-size:12px}
-.text-btn:hover{opacity:.75}
-.task-input{display:flex;gap:9px;margin-bottom:18px}
-.field{width:100%;min-width:0;background:var(--surface2);border:1px solid transparent;border-radius:12px;padding:13px;color:var(--text);outline:none;font-size:13px}
-.field:focus{border-color:var(--primary)}
-.primary-btn{border:0;background:var(--primary);color:white;border-radius:12px;padding:0 17px;font-size:13px;white-space:nowrap}
-.task-list,.note-list,.reminder-list{display:flex;flex-direction:column;gap:10px}
-.task{display:flex;align-items:center;gap:10px;padding:13px 11px;border:1px solid var(--border);border-radius:14px}
-.task:hover{background:var(--surface2)}
-.task-title{flex:1;font-size:13px;overflow-wrap:anywhere}
-.task.done .task-title,.task.skipped .task-title{text-decoration:line-through;color:var(--muted)}
-.task-actions{display:flex;gap:5px}
-.mini-btn{width:30px;height:30px;border-radius:10px;border:0;display:grid;place-items:center;background:var(--surface2);color:var(--muted)}
-.mini-btn svg{width:16px;height:16px}
-.mini-btn.check:hover,.mini-btn.check.selected{background:var(--green-soft);color:var(--green)}
-.mini-btn.cross:hover,.mini-btn.cross.selected{background:var(--red-soft);color:var(--red)}
-.empty{padding:25px 10px;text-align:center;color:var(--muted);font-size:13px}
-.empty svg{display:block;margin:0 auto 12px;width:34px;height:34px;opacity:.5}
-.note{padding:15px;border-radius:14px;background:var(--surface2);border-right:3px solid var(--primary)}
-.note strong{font-size:13px;display:block;margin-bottom:6px}
-.note p{font-size:12px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
-.note-footer{display:flex;justify-content:flex-end;margin-top:10px}
-.delete-btn{border:0;background:transparent;color:var(--muted);font-size:11px}
-.delete-btn:hover{color:var(--red)}
-.reminder{display:flex;gap:12px;padding:13px;border:1px solid var(--border);border-radius:14px;align-items:flex-start}
-.reminder-icon{color:var(--primary);background:var(--primary-soft);padding:10px;border-radius:12px}
-.reminder strong{font-size:13px;display:block}
-.reminder small{font-size:11px;color:var(--muted)}
-.reminder p{font-size:12px;color:var(--muted);white-space:pre-wrap}
-.section{display:none}
-.section.active{display:block}
-.section-heading{margin-bottom:22px}
-.section-heading h2{font-size:22px;margin:0 0 7px}
-.section-heading p{font-size:13px;color:var(--muted);margin:0}
-.full-panel{margin-top:20px}
-.preview-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--border);border-radius:14px;min-width:0}
-.preview-title{font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.preview-item .text-btn{flex-shrink:0;background:var(--primary-soft);padding:8px 12px;border-radius:10px}
-.modal-backdrop{position:fixed;inset:0;background:#11142680;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
-.modal-backdrop.open{display:flex}
-.modal{background:var(--surface);border:1px solid var(--border);border-radius:22px;width:100%;max-width:460px;padding:25px}
-.modal h3{margin:0 0 20px}
-.modal form{display:flex;flex-direction:column;gap:12px}
-.modal textarea{resize:vertical;min-height:120px}
-.modal-actions{display:flex;gap:10px;margin-top:5px}
-.modal-actions button{height:44px;flex:1}
-.secondary-btn{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:12px}
-.view-modal{max-height:85vh;overflow-y:auto}
-.view-content{font-size:14px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);padding:12px 0}
-.mobile-menu{display:none}
-.toast{position:fixed;bottom:25px;left:25px;background:var(--text);color:var(--surface);padding:13px 20px;border-radius:13px;font-size:12px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:20}
-.toast.show{opacity:1;transform:translateY(0)}
-@media(max-width:1100px){.sidebar{width:215px}.main{padding:25px}.content-grid{grid-template-columns:1fr}}
-@media(max-width:720px){
-.sidebar{display:none}
-.main{padding:20px 15px 90px}
-.topbar{align-items:flex-start}
-.welcome h1{font-size:20px}
-.date-pill{display:none}
-.stats{gap:9px}
-.stat{padding:14px}
-.stat-num{font-size:22px}
-.stat-label{font-size:10px}
-.stat-icon{width:35px;height:35px}
-.hero{padding:24px}
-.hero h2{font-size:19px}
-.panel{padding:17px}
-.mobile-menu{display:flex;position:fixed;bottom:12px;left:12px;right:12px;z-index:5;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:8px;justify-content:space-around;box-shadow:0 8px 30px #0001}
-.mobile-menu button{border:0;background:transparent;color:var(--muted);padding:9px;display:grid;place-items:center;border-radius:12px}
-.mobile-menu button.active{background:var(--primary-soft);color:var(--primary)}
-.content-grid{gap:15px}
-.preview-item{padding:11px;gap:8px}
-.preview-title{font-size:12px}
-.preview-item .text-btn{font-size:11px;padding:8px}
-.view-modal{width:100%;padding:18px;border-radius:18px}
+.sidebar{width:245px;background:var(--surface);border-left:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;gap:28px;flex-shrink:0}
+.brand{font-size:25px;font-weight:800;letter-spacing:1px;padding:0 12px;color:var(--primary)}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:0;margin-top:3px}
+.nav{display:grid;gap:8px}
+.nav button{border:0;background:transparent;color:var(--muted);padding:13px 15px;border-radius:12px;text-align:right;display:flex;gap:12px;align-items:center}
+.nav button.active,.nav button:hover{background:var(--primary-soft);color:var(--primary)}
+.nav .ico{width:22px;text-align:center;font-size:18px}
+.sidebar-bottom{margin-top:auto;display:grid;gap:9px}
+.sidebar-bottom button{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:11px;border-radius:11px}
+.main{flex:1;min-width:0;padding:34px clamp(18px,4vw,55px);max-width:1500px;margin:auto;width:100%}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:28px}
+h1{font-size:25px;margin:0;font-weight:800}
+.subtitle{color:var(--muted);font-size:13px;margin-top:5px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:10px 15px;border-radius:11px}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:white}
+.btn.danger{color:var(--red)}
+.grid{display:grid;gap:18px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.stat-label{color:var(--muted);font-size:13px}
+.stat-value{font-size:30px;font-weight:800;margin-top:8px}
+.stat-note{font-size:12px;color:var(--muted);margin-top:5px}
+.columns{grid-template-columns:1.15fr .85fr}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px;font-weight:700}
+.section-title h2{font-size:17px;margin:0}
+.task-list,.item-list{display:grid;gap:10px}
+.task{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);padding:13px;border-radius:13px}
+.task input[type=checkbox]{accent-color:var(--primary);width:18px;height:18px;margin-top:4px}
+.task-main{flex:1;min-width:0}
+.task-title{font-weight:600;overflow-wrap:anywhere}
+.task.done .task-title{text-decoration:line-through;color:var(--muted)}
+.meta{font-size:12px;color:var(--muted);display:flex;gap:9px;flex-wrap:wrap;margin-top:7px}
+.priority{font-size:11px;border-radius:20px;padding:2px 8px}
+.p-high{color:var(--red);background:#ffe9eb}.p-medium{color:var(--orange);background:#fff3dc}.p-low{color:var(--green);background:#e2f8ef}
+.task-tools{display:flex;gap:4px}
+.icon-btn{border:0;background:transparent;color:var(--muted);padding:5px;font-size:15px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:17px}
+.toolbar input,.toolbar select,.field input,.field textarea,.field select{background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:11px;padding:11px;width:100%;outline:none}
+.toolbar input{max-width:260px}
+.toolbar select{width:auto}
+.field{display:grid;gap:7px;margin-bottom:15px;font-size:13px}
+.field textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note,.reminder{border:1px solid var(--line);border-radius:14px;padding:16px}
+.note h3,.reminder h3{margin:0 0 8px;font-size:15px}
+.note p,.reminder p{color:var(--muted);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.note-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:12px}
+.empty{text-align:center;color:var(--muted);padding:28px;font-size:13px}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.calendar-head strong{font-size:18px}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.weekday{text-align:center;color:var(--muted);font-size:12px;padding:8px 0}
+.day{min-height:82px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:9px;position:relative;text-align:right;color:var(--text)}
+.day.muted{opacity:.35}
+.day.today{border:2px solid var(--primary)}
+.day.selected{background:var(--primary-soft)}
+.daynum{font-weight:700;font-size:13px}
+.daydots{display:flex;gap:4px;margin-top:10px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--primary)}
+.dot.rem{background:var(--orange)}
+.calendar-detail{margin-top:20px}
+.progress{height:8px;background:var(--line);border-radius:10px;overflow:hidden;margin-top:12px}
+.progress span{display:block;height:100%;background:var(--primary);width:0}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--text);width:min(520px,calc(100% - 25px));padding:25px;box-shadow:0 20px 70px #0003}
+dialog::backdrop{background:#10121b80;backdrop-filter:blur(3px)}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.dialog-head h2{margin:0;font-size:18px}
+.mobile-nav{display:none}
+@media(max-width:900px){.sidebar{width:205px}.stats{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}}
+@media(max-width:620px){
+ .sidebar{display:none}.main{padding:22px 14px 90px}
+ .topbar{align-items:flex-start}.topbar h1{font-size:21px}
+ .stats{gap:10px}.card{padding:16px}.stat-value{font-size:25px}
+ .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--line);z-index:5;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom))}
+ .mobile-nav button{background:none;border:0;color:var(--muted);font-size:11px;display:grid;gap:3px}
+ .mobile-nav button.active{color:var(--primary)}
+ .day{min-height:58px;padding:5px}.calendar{gap:4px}.daydots{margin-top:5px}
+ .two{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
-<div class="brand">
-<div class="brand-icon"><svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 1 0 8-8"/><path d="M4 5v5h5"/><path d="m9 12 2 2 5-6"/></svg></div>
-<div><div class="brand-name">DAYFLOW</div><div class="brand-sub">برنامه‌ریزی برای زندگی بهتر</div></div>
-</div>
-<div>
-<div class="nav-title">فضای شخصی</div>
-<nav class="nav">
-<button class="active" data-page="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>داشبورد</button>
-<button data-page="tasks"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><path d="M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10"/></svg>کارهای من</button>
-<button data-page="notes"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>یادداشت‌ها</button>
-<button data-page="reminders"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>یادآوری‌ها</button>
-</nav>
-</div>
-<div class="sidebar-bottom"><div class="profile"><div class="avatar">D</div><div><strong>فضای من</strong><small>برنامه‌ریز شخصی</small></div></div></div>
+ <div class="brand">DAYFLOW<small>Personal productivity space</small></div>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="dashboard"><span class="ico">⌂</span>داشبورد</button>
+  <button data-page="tasks"><span class="ico">✓</span>وظایف</button>
+  <button data-page="calendar"><span class="ico">▦</span>تقویم شمسی</button>
+  <button data-page="notes"><span class="ico">▤</span>یادداشت‌ها</button>
+  <button data-page="reminders"><span class="ico">◷</span>یادآوری‌ها</button>
+ </nav>
+ <div class="sidebar-bottom">
+  <button id="themeBtn">◐ تغییر تم</button>
+  <button id="exportBtn">↓ دریافت پشتیبان</button>
+  <button id="importBtn">↑ بازیابی پشتیبان</button>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+ </div>
 </aside>
-
 <main class="main">
-<header class="topbar">
-<div class="welcome"><h1 id="welcome">روزت بخیر!</h1><p>هر قدم کوچک، تو را به هدف نزدیک‌تر می‌کند.</p></div>
-<div class="top-actions"><div class="date-pill" id="todayDate"></div><button class="icon-btn" id="themeToggle" aria-label="تغییر تم"><svg viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"/></svg></button></div>
-</header>
+ <header class="topbar">
+  <div><h1 id="pageTitle">داشبورد</h1><div class="subtitle" id="pageSub">نمای کلی روز و مسیر پیشرفتت</div></div>
+  <div class="actions"><button class="btn" id="quickAdd">＋ افزودن</button></div>
+ </header>
 
-<section class="section active" id="dashboard">
-<div class="hero"><div class="hero-content"><h2>به فضای خودت خوش اومدی</h2><p>با تمرکز روی امروز، فردای بهتری بساز.</p><div class="progress-row"><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span class="progress-label" id="progressText">۰٪ از کارها انجام شده</span></div></div></div>
-<div class="stats">
-<div class="stat"><div class="stat-top"><span class="stat-label">کل وظایف</span><span class="stat-icon purple"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></span></div><div class="stat-num" id="totalStat">۰</div><div class="stat-label">وظیفه ثبت شده</div></div>
-<div class="stat"><div class="stat-top"><span class="stat-label">انجام شده</span><span class="stat-icon green"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span></div><div class="stat-num" id="doneStat">۰</div><div class="stat-label">قدم‌های رو به جلو</div></div>
-<div class="stat"><div class="stat-top"><span class="stat-label">یادآوری‌ها</span><span class="stat-icon orange"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></span></div><div class="stat-num" id="remStat">۰</div><div class="stat-label">موارد مهم</div></div>
-</div>
+ <section id="dashboard" class="page">
+  <div class="grid stats">
+   <div class="card"><div class="stat-label">کل وظایف</div><div class="stat-value" id="statTotal">۰</div><div class="stat-note">وظایف ثبت‌شده</div></div>
+   <div class="card"><div class="stat-label">انجام‌شده</div><div class="stat-value" id="statDone">۰</div><div class="stat-note">قدم‌های تکمیل‌شده</div></div>
+   <div class="card"><div class="stat-label">در انتظار</div><div class="stat-value" id="statPending">۰</div><div class="stat-note">هنوز باقی مانده</div></div>
+   <div class="card"><div class="stat-label">عقب‌افتاده</div><div class="stat-value" id="statOverdue">۰</div><div class="stat-note">نیازمند رسیدگی</div></div>
+  </div>
+  <div class="card" style="margin-bottom:20px">
+   <div class="section-title"><h2>پیشرفت کلی</h2><strong id="percent">۰٪</strong></div>
+   <div class="progress"><span id="progressBar"></span></div>
+  </div>
+  <div class="grid columns">
+   <div class="card"><div class="section-title"><h2>وظایف پیش رو</h2><button class="btn" data-goto="tasks">همه</button></div><div id="dashTasks" class="task-list"></div></div>
+   <div class="card"><div class="section-title"><h2>یادداشت‌های اخیر</h2><button class="btn" data-goto="notes">همه</button></div><div id="dashNotes" class="item-list"></div></div>
+  </div>
+ </section>
 
-<div class="content-grid">
-<div class="panel">
-<div class="panel-head"><h3>کارهای امروز</h3><button class="text-btn" data-goto="tasks">مشاهده همه</button></div>
-<form class="task-input" id="quickTaskForm"><input class="field" id="quickTask" placeholder="چه کاری می‌خوای انجام بدی؟" required><button class="primary-btn">افزودن</button></form>
-<div class="task-list" id="dashboardTasks"></div>
-</div>
+ <section id="tasks" class="page" hidden>
+  <div class="toolbar">
+   <input id="taskSearch" placeholder="جست‌وجوی وظیفه...">
+   <select id="taskFilter"><option value="all">همه وظایف</option><option value="pending">در انتظار</option><option value="done">انجام‌شده</option><option value="skipped">ردشده</option><option value="overdue">عقب‌افتاده</option></select>
+   <select id="priorityFilter"><option value="all">همه اولویت‌ها</option><option value="high">زیاد</option><option value="medium">متوسط</option><option value="low">کم</option></select>
+   <button class="btn primary" id="addTask">＋ وظیفه جدید</button>
+  </div>
+  <div class="card"><div id="taskList" class="task-list"></div></div>
+ </section>
 
-<div style="display:flex;flex-direction:column;gap:22px">
-<div class="panel">
-<div class="panel-head"><h3>یادداشت‌های اخیر</h3><button class="text-btn" id="dashboardAddNote">+ افزودن</button></div>
-<div class="note-list" id="dashboardNotes"></div>
-</div>
-<div class="panel">
-<div class="panel-head"><h3>یادآوری‌ها</h3><button class="text-btn" id="dashboardAddReminder">+ افزودن</button></div>
-<div class="reminder-list" id="dashboardReminders"></div>
-</div>
-</div>
-</section>
+ <section id="calendar" class="page" hidden>
+  <div class="card">
+   <div class="calendar-head"><button class="btn" id="prevMonth">‹ ماه قبل</button><strong id="monthTitle"></strong><button class="btn" id="nextMonth">ماه بعد ›</button></div>
+   <div class="calendar" id="calendarGrid"></div>
+   <div class="calendar-detail"><div class="section-title"><h2 id="selectedTitle">برنامه روز</h2><button class="btn primary" id="addForDay">＋ وظیفه در این روز</button></div><div id="dayItems" class="task-list"></div></div>
+  </div>
+ </section>
 
-<section class="section" id="tasks">
-<div class="section-heading"><h2>کارهای من</h2><p>قدم به قدم پیش برو.</p></div>
-<div class="panel"><form class="task-input" id="taskForm"><input class="field" id="taskInput" placeholder="عنوان کار جدید..." required><button class="primary-btn">ثبت کار</button></form><div class="task-list" id="allTasks"></div></div>
-</section>
+ <section id="notes" class="page" hidden>
+  <div class="toolbar"><input id="noteSearch" placeholder="جست‌وجوی یادداشت..."><button class="btn primary" id="addNote">＋ یادداشت جدید</button></div>
+  <div class="grid" id="noteList" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))"></div>
+ </section>
 
-<section class="section" id="notes">
-<div class="section-heading"><h2>یادداشت‌های من</h2><p>ایده‌ها و فکرهایی که ارزش نگه داشتن دارند.</p></div>
-<div class="panel"><div class="task-input"><input class="field" id="noteSearch" placeholder="جست‌وجو در یادداشت‌ها..."><button class="primary-btn" id="addNoteBtn">یادداشت جدید</button></div><div class="note-list" id="allNotes"></div></div>
-</section>
-
-<section class="section" id="reminders">
-<div class="section-heading"><h2>یادآوری‌ها</h2><p>چیزهای مهمی که نمی‌خواهی فراموش کنی.</p></div>
-<div class="panel"><button class="primary-btn" style="height:44px;margin-bottom:20px" id="addReminderBtn">+ یادآوری جدید</button><div class="reminder-list" id="allReminders"></div></div>
-</section>
+ <section id="reminders" class="page" hidden>
+  <div class="toolbar"><button class="btn primary" id="addReminder">＋ یادآوری جدید</button></div>
+  <div class="grid" id="reminderList" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"></div>
+ </section>
 </main>
 </div>
-
-<nav class="mobile-menu">
-<button class="active" data-page="dashboard" aria-label="داشبورد"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
-<button data-page="tasks" aria-label="کارها"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></button>
-<button data-page="notes" aria-label="یادداشت‌ها"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></button>
-<button data-page="reminders" aria-label="یادآوری‌ها"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/></svg></button>
+<nav class="mobile-nav" id="mobileNav">
+ <button data-page="dashboard">⌂<span>خانه</span></button><button data-page="tasks">✓<span>وظایف</span></button><button data-page="calendar">▦<span>تقویم</span></button><button data-page="notes">▤<span>یادداشت</span></button><button data-page="reminders">◷<span>یادآوری</span></button>
 </nav>
 
-<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><h3 id="modalTitle">ایجاد مورد جدید</h3><form id="modalForm"></form></div></div>
-
-<div class="modal-backdrop" id="viewBackdrop"><div class="modal view-modal"><div class="panel-head"><h3 id="viewTitle"></h3><button class="icon-btn" id="closeView" aria-label="بستن"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="viewContent" class="view-content"></div></div></div>
-<div class="toast" id="toast"></div>
+<dialog id="editor">
+ <div class="dialog-head"><h2 id="modalTitle">افزودن</h2><button class="icon-btn" id="closeModal">✕</button></div>
+ <form id="editForm">
+  <div id="formFields"></div>
+  <div class="actions"><button class="btn primary" type="submit">ذخیره</button><button class="btn" type="button" id="cancelModal">انصراف</button></div>
+ </form>
+</dialog>
 
 <script>
 const $=s=>document.querySelector(s);
-const $$=s=>document.querySelectorAll(s);
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const load=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))||fallback}catch{return fallback}};
-let tasks=load('df_tasks',[]),notes=load('df_notes',[]),reminders=load('df_reminders',[]);
+const fa=n=>Number(n).toLocaleString('fa-IR');
+const todayISO=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const read=(key,fallback=[])=>{try{return JSON.parse(localStorage.getItem(key))||fallback}catch{return fallback}};
+let tasks=read('df_tasks').map(t=>({...t,priority:t.priority||'medium',date:t.date||''}));
+let notes=read('df_notes'),reminders=read('df_reminders');
 let theme=localStorage.getItem('df_theme')||'light';
-document.documentElement.dataset.theme=theme==='dark'?'dark':'light';
-
-function save(){
-localStorage.setItem('df_tasks',JSON.stringify(tasks));
-localStorage.setItem('df_notes',JSON.stringify(notes));
-localStorage.setItem('df_reminders',JSON.stringify(reminders));
-render();
+document.documentElement.dataset.theme=theme;
+let page='dashboard',editType='',editId=null,selectedDate=todayISO();
+let pivot=new Date();pivot.setHours(12,0,0,0);
+function save(){localStorage.setItem('df_tasks',JSON.stringify(tasks));localStorage.setItem('df_notes',JSON.stringify(notes));localStorage.setItem('df_reminders',JSON.stringify(reminders))}
+function isOverdue(t){return t.status!=='done'&&t.status!=='skipped'&&t.date&&t.date<todayISO()}
+function jdate(iso,opts={}){if(!iso)return 'بدون تاریخ';let d=new Date(iso+'T12:00:00');return new Intl.DateTimeFormat('fa-IR-u-ca-persian',opts.year?{year:'numeric',month:'long'}:{year:'numeric',month:'short',day:'numeric'}).format(d)}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function priorityLabel(p){return {high:'زیاد',medium:'متوسط',low:'کم'}[p]||'متوسط'}
+function taskHTML(t){return `<div class="task ${t.status==='done'?'done':''}"><input type="checkbox" ${t.status==='done'?'checked':''} data-check="${t.id}" aria-label="انجام شد"><div class="task-main"><div class="task-title">${esc(t.title)}</div><div class="meta"><span class="priority p-${t.priority}">اولویت ${priorityLabel(t.priority)}</span>${t.date?`<span>${jdate(t.date)}</span>`:''}${isOverdue(t)?'<span style="color:var(--red)">عقب‌افتاده</span>':''}${t.status==='skipped'?'<span>ردشده</span>':''}</div></div><div class="task-tools"><button class="icon-btn" data-edit-task="${t.id}" title="ویرایش">✎</button><button class="icon-btn" data-skip="${t.id}" title="رد کردن">⊘</button><button class="icon-btn" data-delete-task="${t.id}" title="حذف">×</button></div></div>`}
+function empty(msg){return `<div class="empty">${msg}</div>`}
+function renderTasks(){
+ let q=($('#taskSearch')?.value||'').trim().toLowerCase(),f=$('#taskFilter')?.value||'all',p=$('#priorityFilter')?.value||'all';
+ let list=tasks.filter(t=>(t.title||'').toLowerCase().includes(q)&&(f==='all'||(f==='overdue'?isOverdue(t):f==='pending'?!t.status:t.status===f))&&(p==='all'||t.priority===p));
+ $('#taskList').innerHTML=list.length?list.map(taskHTML).join(''):empty('وظیفه‌ای با این شرایط پیدا نشد.');
+ $('#dashTasks').innerHTML=tasks.filter(t=>!t.status).slice(0,5).map(taskHTML).join('')||empty('فعلاً وظیفه‌ای در انتظار نیست.');
 }
-function fa(n){return Number(n).toLocaleString('fa-IR')}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
-function empty(msg){return `<div class="empty"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>${msg}</div>`}
-function iconCheck(){return '<svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>'}
-function iconCross(){return '<svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>'}
-
-function taskHTML(t){
-return `<div class="task ${t.status==='done'?'done':t.status==='skipped'?'skipped':''}">
-<span class="task-title">${esc(t.title)}</span><div class="task-actions">
-<button class="mini-btn check ${t.status==='done'?'selected':''}" title="انجام شد" onclick="setTask('${t.id}','done')">${iconCheck()}</button>
-<button class="mini-btn cross ${t.status==='skipped'?'selected':''}" title="انجام نشد" onclick="setTask('${t.id}','skipped')">${iconCross()}</button>
-<button class="mini-btn" title="حذف" onclick="deleteTask('${t.id}')"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg></button>
-</div></div>`;
+function renderNotes(){
+ let q=($('#noteSearch')?.value||'').toLowerCase();
+ let list=notes.filter(n=>(n.title+n.body).toLowerCase().includes(q));
+ $('#noteList').innerHTML=list.map(n=>`<article class="card note"><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><div class="note-actions"><button class="icon-btn" data-edit-note="${n.id}">ویرایش</button><button class="icon-btn" data-delete-note="${n.id}">حذف</button></div></article>`).join('')||empty('هنوز یادداشتی ثبت نشده.');
+ $('#dashNotes').innerHTML=notes.slice(-3).reverse().map(n=>`<article class="note"><h3>${esc(n.title)}</h3><p>${esc(n.body.slice(0,120))}</p><div class="note-actions"><button class="btn" data-view-note="${n.id}">مشاهده</button></div></article>`).join('')||empty('یادداشت تازه‌ای نداریم.');
 }
-function notePreviewHTML(n){
-return `<div class="preview-item"><span class="preview-title">${esc(n.title)}</span><button class="text-btn" onclick="viewNote('${n.id}')">مشاهده یادداشت</button></div>`;
+function renderReminders(){
+ $('#reminderList').innerHTML=reminders.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(r=>`<article class="card reminder"><h3>${esc(r.title)}</h3><p>${esc(r.body||'')}</p><div class="meta">${r.date?jdate(r.date.slice(0,10))+' '+esc(r.date.slice(11,16)):''}</div><div class="note-actions"><button class="icon-btn" data-edit-rem="${r.id}">ویرایش</button><button class="icon-btn" data-delete-rem="${r.id}">حذف</button></div></article>`).join('')||empty('یادآوری‌ای ثبت نشده.');
 }
-function reminderPreviewHTML(r){
-return `<div class="preview-item"><span class="preview-title">${esc(r.title)}</span><button class="text-btn" onclick="viewReminder('${r.id}')">مشاهده یادآوری</button></div>`;
+function renderStats(){
+ let done=tasks.filter(t=>t.status==='done').length,pending=tasks.filter(t=>!t.status).length,over=tasks.filter(isOverdue).length,total=tasks.length,percent=total?Math.round(done/total*100):0;
+ $('#statTotal').textContent=fa(total);$('#statDone').textContent=fa(done);$('#statPending').textContent=fa(pending);$('#statOverdue').textContent=fa(over);$('#percent').textContent=fa(percent)+'٪';$('#progressBar').style.width=percent+'%';
 }
-function noteHTML(n){
-return `<div class="note"><strong>${esc(n.title)}</strong><p>${esc(n.body)}</p><div class="note-footer"><button class="delete-btn" onclick="deleteNote('${n.id}')">حذف یادداشت</button></div></div>`;
+const persianParts=d=>{let parts=new Intl.DateTimeFormat('en-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d);return Object.fromEntries(parts.map(p=>[p.type,p.value]))};
+function monthKey(d){let p=persianParts(d);return p.year+'-'+p.month}
+function monthStart(d){let x=new Date(d);x.setDate(x.getDate()-1);while(monthKey(x)===monthKey(d))x.setDate(x.getDate()-1);x.setDate(x.getDate()+1);return x}
+function monthEnd(d){let x=new Date(d);while(monthKey(x)===monthKey(d))x.setDate(x.getDate()+1);x.setDate(x.getDate()-1);return x}
+function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function renderCalendar(){
+ let start=monthStart(pivot),end=monthEnd(pivot),title=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{month:'long',year:'numeric'}).format(pivot);
+ $('#monthTitle').textContent=title;
+ let offset=(start.getDay()+1)%7,days=Math.round((end-start)/86400000)+1,html=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'].map(x=>`<div class="weekday">${x}</div>`).join('');
+ for(let i=0;i<offset;i++)html+='<div></div>';
+ for(let n=0;n<days;n++){let d=new Date(start);d.setDate(start.getDate()+n);let key=iso(d),tc=tasks.filter(t=>t.date===key).length,rc=reminders.filter(r=>r.date&&r.date.slice(0,10)===key).length;
+ html+=`<button class="day ${key===todayISO()?'today':''} ${key===selectedDate?'selected':''}" data-day="${key}"><span class="daynum">${fa(persianParts(d).day)}</span><div class="daydots">${tc?'<i class="dot"></i>':''}${rc?'<i class="dot rem"></i>':''}</div></button>`;
+ }
+ $('#calendarGrid').innerHTML=html;renderDayItems();
 }
-function reminderHTML(r){
-return `<div class="reminder"><span class="reminder-icon"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></span><div style="flex:1;min-width:0"><strong>${esc(r.title)}</strong><small>${r.date?esc(new Date(r.date).toLocaleString('fa-IR')):'بدون زمان مشخص'}</small>${r.body?`<p>${esc(r.body)}</p>`:''}</div><button class="delete-btn" onclick="deleteReminder('${r.id}')">حذف</button></div>`;
+function renderDayItems(){
+ $('#selectedTitle').textContent='برنامه '+jdate(selectedDate);
+ let ts=tasks.filter(t=>t.date===selectedDate),rs=reminders.filter(r=>r.date&&r.date.slice(0,10)===selectedDate);
+ $('#dayItems').innerHTML=ts.map(taskHTML).join('')+rs.map(r=>`<div class="task"><div class="task-main"><strong>${esc(r.title)}</strong><div class="meta">یادآوری ${esc((r.date||'').slice(11,16))}</div><div class="meta">${esc(r.body||'')}</div></div></div>`).join('')||empty('برای این روز موردی ثبت نشده.');
 }
-
-function render(){
-const done=tasks.filter(t=>t.status==='done').length;
-$('#totalStat').textContent=fa(tasks.length);
-$('#doneStat').textContent=fa(done);
-$('#remStat').textContent=fa(reminders.length);
-const pct=tasks.length?Math.round(done/tasks.length*100):0;
-$('#progressFill').style.width=pct+'%';
-$('#progressText').textContent=fa(pct)+'٪ از کارها انجام شده';
-
-$('#dashboardTasks').innerHTML=tasks.length?tasks.slice(0,5).map(taskHTML).join(''):empty('هنوز کاری ثبت نکردی.');
-$('#allTasks').innerHTML=tasks.length?tasks.map(taskHTML).join(''):empty('فهرست کارها خالی است.');
-
-$('#dashboardNotes').innerHTML=notes.length?notes.slice(0,3).map(notePreviewHTML).join(''):empty('هنوز یادداشتی نداری.');
-const search=$('#noteSearch').value.trim().toLowerCase();
-const filtered=notes.filter(n=>(n.title+' '+n.body).toLowerCase().includes(search));
-$('#allNotes').innerHTML=filtered.length?filtered.map(noteHTML).join(''):empty('یادداشتی پیدا نشد.');
-
-$('#dashboardReminders').innerHTML=reminders.length?reminders.slice(0,3).map(reminderPreviewHTML).join(''):empty('فعلاً یادآوری‌ای نداری.');
-$('#allReminders').innerHTML=reminders.length?reminders.map(reminderHTML).join(''):empty('یادآوری‌ای ثبت نشده.');
+function render(){renderStats();renderTasks();renderNotes();renderReminders();renderCalendar()}
+function navigate(p){page=p;document.querySelectorAll('.page').forEach(s=>s.hidden=s.id!==p);document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));let titles={dashboard:'داشبورد',tasks:'مدیریت وظایف',calendar:'تقویم شمسی',notes:'یادداشت‌ها',reminders:'یادآوری‌ها'};$('#pageTitle').textContent=titles[p];$('#pageSub').textContent=p==='dashboard'?'نمای کلی روز و مسیر پیشرفتت':'فضای شخصی و برنامه‌ریزی تو';}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>navigate(b.dataset.page));
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>navigate(b.dataset.goto));
+$('#themeBtn').onclick=()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;localStorage.setItem('df_theme',theme)};
+$('#taskSearch').oninput=renderTasks;$('#taskFilter').onchange=renderTasks;$('#priorityFilter').onchange=renderTasks;$('#noteSearch').oninput=renderNotes;
+$('#prevMonth').onclick=()=>{pivot.setDate(1);pivot.setMonth(pivot.getMonth()-1);renderCalendar()};
+$('#nextMonth').onclick=()=>{pivot.setDate(1);pivot.setMonth(pivot.getMonth()+1);renderCalendar()};
+$('#calendarGrid').onclick=e=>{let b=e.target.closest('[data-day]');if(b){selectedDate=b.dataset.day;renderCalendar()}};
+$('#addForDay').onclick=()=>openEditor('task',null,selectedDate);
+$('#quickAdd').onclick=()=>openEditor(page==='notes'?'note':page==='reminders'?'reminder':'task');
+$('#addTask').onclick=()=>openEditor('task');$('#addNote').onclick=()=>openEditor('note');$('#addReminder').onclick=()=>openEditor('reminder');
+const dlg=$('#editor');
+function openEditor(type,id=null,preDate=''){
+ editType=type;editId=id;let obj=id?(type==='task'?tasks:type==='note'?notes:reminders).find(x=>x.id===id):{};
+ $('#modalTitle').textContent=(id?'ویرایش ':'افزودن ')+({task:'وظیفه',note:'یادداشت',reminder:'یادآوری'}[type]);
+ let fields='';
+ fields+=`<label class="field">عنوان<input name="title" required maxlength="180" value="${esc(obj.title||'')}" placeholder="عنوان را وارد کن"></label>`;
+ if(type==='task')fields+=`<div class="two"><label class="field">تاریخ انجام<input name="date" type="date" value="${esc(obj.date||preDate)}"></label><label class="field">اولویت<select name="priority"><option value="low" ${obj.priority==='low'?'selected':''}>کم</option><option value="medium" ${!obj.priority||obj.priority==='medium'?'selected':''}>متوسط</option><option value="high" ${obj.priority==='high'?'selected':''}>زیاد</option></select></label></div>`;
+ if(type==='reminder')fields+=`<label class="field">زمان یادآوری<input name="date" type="datetime-local" value="${esc(obj.date||'')}"></label>`;
+ if(type!=='task')fields+=`<label class="field">متن<textarea name="body" placeholder="جزئیات...">${esc(obj.body||'')}</textarea></label>`;
+ $('#formFields').innerHTML=fields;dlg.showModal();
 }
-
-function setTask(id,status){const t=tasks.find(x=>x.id===id);if(!t)return;t.status=t.status===status?'':status;save()}
-function deleteTask(id){tasks=tasks.filter(x=>x.id!==id);save();toast('کار حذف شد')}
-function deleteNote(id){notes=notes.filter(x=>x.id!==id);save();toast('یادداشت حذف شد')}
-function deleteReminder(id){reminders=reminders.filter(x=>x.id!==id);save();toast('یادآوری حذف شد')}
-
-$('#quickTaskForm').onsubmit=e=>{e.preventDefault();const title=$('#quickTask').value.trim();if(!title)return;tasks.unshift({id:uid(),title,status:''});$('#quickTask').value='';save();toast('کار اضافه شد')};
-$('#taskForm').onsubmit=e=>{e.preventDefault();const title=$('#taskInput').value.trim();if(!title)return;tasks.unshift({id:uid(),title,status:''});$('#taskInput').value='';save();toast('کار ثبت شد')};
-
-function openModal(title,fields,submitText,callback){
-$('#modalTitle').textContent=title;
-const form=$('#modalForm');
-form.innerHTML=fields+`<div class="modal-actions"><button class="primary-btn" type="submit">${submitText}</button><button class="secondary-btn" type="button" id="cancelModal">انصراف</button></div>`;
-$('#modalBackdrop').classList.add('open');
-$('#cancelModal').onclick=closeModal;
-form.onsubmit=e=>{e.preventDefault();callback(new FormData(form));closeModal()};
-}
-function closeModal(){$('#modalBackdrop').classList.remove('open')}
-$('#modalBackdrop').onclick=e=>{if(e.target.id==='modalBackdrop')closeModal()};
-
-function openNoteModal(){
-openModal('یادداشت جدید','<input class="field" name="title" placeholder="عنوان یادداشت" required><textarea class="field" name="body" placeholder="متن یادداشت..." required></textarea>','ذخیره یادداشت',f=>{
-notes.unshift({id:uid(),title:f.get('title'),body:f.get('body')});save();toast('یادداشت ذخیره شد');
-});
-}
-function openReminderModal(){
-openModal('یادآوری جدید','<input class="field" name="title" placeholder="عنوان یادآوری" required><textarea class="field" name="body" placeholder="توضیحات یادآوری"></textarea><input class="field" type="datetime-local" name="date">','ثبت یادآوری',f=>{
-reminders.unshift({id:uid(),title:f.get('title'),body:f.get('body'),date:f.get('date')});save();toast('یادآوری ثبت شد');
-});
-}
-$('#addNoteBtn').onclick=openNoteModal;
-$('#dashboardAddNote').onclick=openNoteModal;
-$('#addReminderBtn').onclick=openReminderModal;
-$('#dashboardAddReminder').onclick=openReminderModal;
-$('#noteSearch').oninput=render;
-
-function showContent(title,body){
-$('#viewTitle').textContent=title;
-$('#viewContent').textContent=body||'متنی برای نمایش ثبت نشده است.';
-$('#viewBackdrop').classList.add('open');
-}
-function viewNote(id){const n=notes.find(x=>x.id===id);if(n)showContent(n.title,n.body)}
-function viewReminder(id){const r=reminders.find(x=>x.id===id);if(r)showContent(r.title,r.body)}
-function closeView(){$('#viewBackdrop').classList.remove('open')}
-$('#closeView').onclick=closeView;
-$('#viewBackdrop').onclick=e=>{if(e.target.id==='viewBackdrop')closeView()};
-
-function navigate(page){
-$$('.section').forEach(s=>s.classList.toggle('active',s.id===page));
-$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-window.scrollTo({top:0,behavior:'smooth'});
-}
-$$('[data-page]').forEach(b=>b.onclick=()=>navigate(b.dataset.page));
-$$('[data-goto]').forEach(b=>b.onclick=()=>navigate(b.dataset.goto));
-
-$('#themeToggle').onclick=()=>{
-theme=theme==='dark'?'light':'dark';
-document.documentElement.dataset.theme=theme==='dark'?'dark':'light';
-localStorage.setItem('df_theme',theme);
+$('#closeModal').onclick=$('#cancelModal').onclick=()=>dlg.close();
+$('#editForm').onsubmit=e=>{e.preventDefault();let fd=new FormData(e.target),obj={id:editId||uid(),title:fd.get('title').trim()};
+ if(editType==='task'){obj.date=fd.get('date');obj.priority=fd.get('priority');obj.status=editId?(tasks.find(t=>t.id===editId)?.status||''):'';if(editId)tasks=tasks.filter(t=>t.id!==editId);tasks.unshift(obj)}
+ else{obj.body=fd.get('body')||'';if(editType==='note'){if(editId)notes=notes.filter(n=>n.id!==editId);notes.unshift(obj)}else{obj.date=fd.get('date');if(editId)reminders=reminders.filter(r=>r.id!==editId);reminders.push(obj)}}
+ save();dlg.close();render();
 };
-
-const now=new Date();
-$('#todayDate').textContent=now.toLocaleDateString('fa-IR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-const hour=now.getHours();
-$('#welcome').textContent=hour<12?'صبح بخیر!':hour<18?'روزت بخیر!':'شب بخیر!';
-render();
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.dataset.check){let t=tasks.find(x=>x.id===b.dataset.check);if(t)t.status=b.checked?'done':'';save();render()}
+ if(b.dataset.editTask)openEditor('task',b.dataset.editTask);
+ if(b.dataset.skip){let t=tasks.find(x=>x.id===b.dataset.skip);if(t)t.status=t.status==='skipped'?'':'skipped';save();render()}
+ if(b.dataset.deleteTask&&confirm('این وظیفه حذف شود؟')){tasks=tasks.filter(t=>t.id!==b.dataset.deleteTask);save();render()}
+ if(b.dataset.editNote)openEditor('note',b.dataset.editNote);
+ if(b.dataset.deleteNote&&confirm('یادداشت حذف شود؟')){notes=notes.filter(n=>n.id!==b.dataset.deleteNote);save();render()}
+ if(b.dataset.editRem)openEditor('reminder',b.dataset.editRem);
+ if(b.dataset.deleteRem&&confirm('یادآوری حذف شود؟')){reminders=reminders.filter(r=>r.id!==b.dataset.deleteRem);save();render()}
+ if(b.dataset.viewNote){let n=notes.find(x=>x.id===b.dataset.viewNote);if(n)alert(n.title+'\n\n'+n.body)}
+});
+$('#exportBtn').onclick=()=>{let data={app:'DAYFLOW',version:2,exportedAt:new Date().toISOString(),tasks,notes,reminders,theme};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='DAYFLOW-backup-'+todayISO()+'.json';a.click();URL.revokeObjectURL(url)};
+$('#importBtn').onclick=()=>$('#importFile').click();
+$('#importFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(!Array.isArray(data.tasks)||!Array.isArray(data.notes)||!Array.isArray(data.reminders))throw Error('invalid');if(!confirm('اطلاعات فعلی با اطلاعات بکاپ جایگزین شوند؟'))return;tasks=data.tasks;notes=data.notes;reminders=data.reminders;save();if(data.theme){theme=data.theme;document.documentElement.dataset.theme=theme;localStorage.setItem('df_theme',theme)}render();alert('بازیابی با موفقیت انجام شد.')}catch{alert('فایل بکاپ معتبر DAYFLOW نیست.')}e.target.value=''};
+render();navigate('dashboard');
 </script>
 </body>
 </html>
