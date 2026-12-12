@@ -277,6 +277,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <button data-page="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>درباره ما</button>
 <button data-page="admin" id="adminNav" style="display:none"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V8l7-5 7 5v12M9 20v-6h6v6"/></svg>پنل مدیریت</button>
 <button data-page="backup"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>پشتیبان‌گیری</button>
+<button type="button" data-open-auth><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H3"/></svg>ورود و ثبت‌نام</button>
 </nav>
 </div>
 <div class="sidebar-bottom"><div class="profile"><div class="avatar">D</div><div><strong>فضای من</strong><small>برنامه‌ریز شخصی</small></div></div></div>
@@ -310,6 +311,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <div class="panel">
 <div class="panel-head"><h3>یادآوری‌ها</h3><div style="display:flex;gap:10px;align-items:center"><button class="text-btn" id="dashboardAddReminder">+ افزودن</button><button class="text-btn" data-goto="reminders">مشاهده همه</button></div></div>
 <div class="reminder-list" id="dashboardReminders"></div>
+</div>
 </div>
 </div>
 </section>
@@ -393,7 +395,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
     <p style="font-size:12px;color:var(--muted);line-height:2">تمام وظایف، یادداشت‌ها، یادآوری‌ها، عادت‌ها و تنظیمات در یک فایل JSON ذخیره می‌شوند.</p>
     <div class="backup-actions"><button class="primary-btn" style="height:44px" id="exportBackup">دریافت فایل پشتیبان</button><label class="primary-btn file-label" style="height:44px">بازیابی از فایل<input type="file" id="importBackup" accept=".json,application/json" hidden></label></div>
     <p style="font-size:11px;color:var(--muted);margin-top:16px">هنگام بازیابی، اطلاعات فعلی با اطلاعات فایل پشتیبان جایگزین می‌شود. پیش از بازیابی، از اطلاعات فعلی خروجی بگیر.</p>
-    <div style="border-top:1px solid var(--border);margin-top:20px;padding-top:18px"><h3 style="margin:0 0 8px">حساب کاربری (اختیاری)</h3><p style="font-size:12px;color:var(--muted);line-height:2;margin:0 0 12px">برای همگام‌سازی اطلاعات بین دستگاه‌ها می‌توانی وارد شوی یا حساب بسازی. استفاده از DAYFLOW بدون حساب هم امکان‌پذیر است.</p><button class="primary-btn" id="openAuthFromBackup" style="height:44px">ورود یا ثبت‌نام</button></div>
+    <div class="backup-account" style="border-top:1px solid var(--border);margin-top:22px;padding-top:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px"><h3 style="margin:0">حساب کاربری (اختیاری)</h3><p style="font-size:12px;color:var(--muted);line-height:2;margin:0">برای همگام‌سازی اطلاعات بین دستگاه‌ها می‌توانی وارد شوی یا حساب بسازی. استفاده از DAYFLOW بدون حساب هم امکان‌پذیر است.</p><button type="button" class="primary-btn" id="openAuthFromBackup" style="height:46px;min-width:180px">ورود یا ثبت‌نام</button></div>
   </div>
 </section>
 
@@ -407,7 +409,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <button data-page="reminders" aria-label="یادآوری‌ها"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/></svg></button>
 <button class="hamburger" id="mobileMoreBtn" aria-label="بخش‌های بیشتر"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 </nav>
-<div class="mobile-more" id="mobileMore"><button data-page="calendar">تقویم شمسی</button><button data-page="habits">عادت‌ها</button><button data-page="reports">گزارش عملکرد</button><button data-page="about">درباره ما</button><button data-page="backup">پشتیبان‌گیری</button><button data-page="admin" id="adminMobileNav" style="display:none">پنل مدیریت</button></div>
+<div class="mobile-more" id="mobileMore"><button data-page="calendar">تقویم شمسی</button><button data-page="habits">عادت‌ها</button><button data-page="reports">گزارش عملکرد</button><button data-page="about">درباره ما</button><button data-page="backup">پشتیبان‌گیری</button><button type="button" data-open-auth>ورود و ثبت‌نام</button><button data-page="admin" id="adminMobileNav" style="display:none">پنل مدیریت</button></div>
 
 <div class="modal-backdrop" id="modalBackdrop"><div class="modal"><h3 id="modalTitle">ایجاد مورد جدید</h3><form id="modalForm"></form></div></div>
 
@@ -424,8 +426,9 @@ let activeUser = null, activeProfile = null, cloudSyncTimer = null, authMode = "
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const load=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}};
-let tasks=load('df_tasks',[]),notes=load('df_notes',[]),reminders=load('df_reminders',[]);
-let habits=load('df_habits',[]),theme=localStorage.getItem('df_theme')||'light';
+const loadList=(key)=>{const value=load(key,[]);return Array.isArray(value)?value:[]};
+let tasks=loadList('df_tasks'),notes=loadList('df_notes'),reminders=loadList('df_reminders');
+let habits=loadList('df_habits'),theme=localStorage.getItem('df_theme')||'light';
 let taskFilter='all',calendarDate=new Date(),selectedDate=isoDate(new Date());
 document.documentElement.dataset.theme=theme==='dark'?'dark':'light';
 
@@ -448,10 +451,10 @@ function taskHTML(t){
  <button class="mini-btn" title="حذف" onclick="deleteTask('${t.id}')">×</button></div></div>`;
 }
 function noteHTML(n){
- const color=/^#[0-9a-fA-F]{6}$/.test(n.color||'')?n.color:'#efedff';
- return `<div class="note ${n.pinned?'pinned':''}" style="background-color:${color}22;border-right-color:${color}">
- <div class="note-top"><strong>${esc(n.title||'بدون عنوان')}</strong><div class="note-tools"><button class="delete-btn" onclick="togglePin('${n.id}')">${n.pinned?'📌':'سنجاق'}</button><button class="delete-btn" onclick="editNote('${n.id}')">ویرایش</button><button class="delete-btn" onclick="deleteNote('${n.id}')">حذف</button></div></div>
- <div class="note-category"><span class="note-color" style="background:${color}"></span> ${esc(n.category||'بدون دسته‌بندی')}</div><p>${esc(n.body||'')}</p></div>`
+ const id=esc(n.id||''),color=/^#[0-9a-fA-F]{6}$/.test(String(n.color||''))?n.color:'#efedff';
+ return `<article class="note ${n.pinned?'pinned':''}" style="background-color:${color}22;border-right-color:${color}">
+ <div class="note-top"><strong>${esc(n.title||'بدون عنوان')}</strong><div class="note-tools"><button type="button" class="delete-btn" onclick="togglePin('${id}')">${n.pinned?'📌':'سنجاق'}</button><button type="button" class="delete-btn" onclick="editNote('${id}')">ویرایش</button><button type="button" class="delete-btn" onclick="deleteNote('${id}')">حذف</button></div></div>
+ <div class="note-category"><span class="note-color" style="background:${color}"></span> ${esc(n.category||'بدون دسته‌بندی')}</div><p>${esc(n.body||'')}</p></article>`
 }
 function reminderHTML(r){const when=r.date?`${jalali(parseISO(r.date),{year:'numeric',month:'long',day:'numeric'})}${r.time?' - '+esc(r.time):''}`:'بدون زمان مشخص';return `<div class="reminder"><span class="reminder-icon">♧</span><div style="flex:1;min-width:0"><strong>${esc(r.title)}</strong><small>${when}</small>${r.body?`<p>${esc(r.body)}</p>`:''}</div><button class="delete-btn" onclick="deleteReminder('${r.id}')">حذف</button></div>`}
 function render(){
@@ -462,8 +465,9 @@ function render(){
  $('#dashboardTasks').innerHTML=todayTasks.length?todayTasks.slice(0,5).map(taskHTML).join(''):empty('برای امروز کاری ثبت نشده است.');
  const filteredTasks=tasks.filter(t=>taskFilter==='all'||(taskFilter==='open'&&t.status!=='done'&&t.status!=='skipped')||(taskFilter==='done'&&t.status==='done')||(taskFilter==='overdue'&&t.date&&t.date<today&&t.status!=='done'&&t.status!=='skipped'));
  $('#allTasks').innerHTML=filteredTasks.length?filteredTasks.map(taskHTML).join(''):empty('کاری مطابق این فیلتر پیدا نشد.');
- $('#dashboardNotes').innerHTML=notes.length?notes.slice().sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||Number(b.createdAt||0)-Number(a.createdAt||0)).slice(0,3).map(n=>{const c=/^#[0-9a-fA-F]{6}$/.test(n.color||'')?n.color:'#efedff';return `<div class="preview-item" style="border-right:3px solid ${c};display:block"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="preview-title">${esc(n.title||'بدون عنوان')}</span><button class="text-btn" onclick="viewNote('${n.id}')">مشاهده</button></div><small style="display:block;color:var(--muted);margin-top:5px">${esc(n.category||'بدون دسته‌بندی')}</small><div style="font-size:11px;color:var(--muted);margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere">${esc((n.body||'').slice(0,110))}${(n.body||'').length>110?'…':''}</div></div>`}).join(''):empty('هنوز یادداشتی نداری.');
- const q=$('#noteSearch').value.trim().toLowerCase(),filteredNotes=notes.filter(n=>(n.title+' '+n.body+' '+(n.category||'')).toLowerCase().includes(q)).sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned));
+ const safeNotes=Array.isArray(notes)?notes.filter(n=>n&&typeof n==='object'):[];
+ $('#dashboardNotes').innerHTML=safeNotes.length?safeNotes.slice().sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||Number(b.createdAt||0)-Number(a.createdAt||0)).slice(0,3).map(n=>{const c=/^#[0-9a-fA-F]{6}$/.test(String(n.color||''))?n.color:'#efedff';return `<div class="preview-item" style="border-right:3px solid ${c};display:block"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="preview-title">${esc(n.title||'بدون عنوان')}</span><button type="button" class="text-btn" onclick="viewNote('${esc(n.id||'')}')">مشاهده</button></div><small style="display:block;color:var(--muted);margin-top:5px">${esc(n.category||'بدون دسته‌بندی')}</small><div style="font-size:11px;color:var(--muted);margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere">${esc(String(n.body||'').slice(0,110))}${String(n.body||'').length>110?'…':''}</div></div>`}).join(''):empty('هنوز یادداشتی نداری.');
+ const q=($('#noteSearch')?.value||'').trim().toLowerCase(),filteredNotes=safeNotes.filter(n=>[n.title,n.body,n.category].map(v=>String(v||'')).join(' ').toLowerCase().includes(q)).sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned));
  $('#allNotes').innerHTML=filteredNotes.length?filteredNotes.map(noteHTML).join(''):empty('یادداشتی پیدا نشد.');
  $('#dashboardReminders').innerHTML=reminders.length?reminders.slice(0,3).map(r=>`<div class="preview-item"><span class="preview-title">${esc(r.title)}</span><button class="text-btn" onclick="viewReminder('${r.id}')">مشاهده</button></div>`).join(''):empty('فعلاً یادآوری‌ای نداری.');
  $('#allReminders').innerHTML=reminders.length?reminders.map(reminderHTML).join(''):empty('یادآوری‌ای ثبت نشده.');
@@ -483,7 +487,7 @@ function taskFormFields(t={}){return `<input class="field" name="title" placehol
 <textarea class="field" name="description" placeholder="مشخصات و توضیحات کار">${esc(t.description||'')}</textarea>
 <label style="font-size:12px;color:var(--muted)">تاریخ انجام (شمسی)</label><input class="field persian-date" name="jalaliDate" placeholder="۱۴۰۵/۰۱/۰۱" value="${esc(toJalaliInput(t.date||selectedDate||isoDate(new Date())))}" inputmode="numeric" required>
 <label style="font-size:12px;color:var(--muted)">اولویت</label><select class="field" name="priority"><option value="low" ${t.priority==='low'?'selected':''}>کم</option><option value="medium" ${t.priority==='medium'?'selected':''}>متوسط</option><option value="high" ${t.priority==='high'?'selected':''}>زیاد</option></select>`}
-function openModal(title,fields,submitText,callback){$('#modalTitle').textContent=title;const form=$('#modalForm');form.innerHTML=fields+`<div class="modal-actions"><button class="primary-btn" type="submit">${submitText}</button><button class="secondary-btn" type="button" id="cancelModal">انصراف</button></div>`;$('#modalBackdrop').classList.add('open');$('#cancelModal').onclick=closeModal;form.onsubmit=e=>{e.preventDefault();const data=new FormData(form);if(data.has('jalaliDate')&&String(data.get('jalaliDate')||'').trim()){const parsed=jalaliPartsToDate(data.get('jalaliDate'));if(!parsed){toast('تاریخ شمسی را به شکل ۱۴۰۵/۰۱/۰۱ وارد کن');return}data.set('date',parsed)}callback(data);closeModal()}}
+function openModal(title,fields,submitText,callback){$('#modalTitle').textContent=title;const form=$('#modalForm');form.innerHTML=fields+`<div class="modal-actions"><button class="primary-btn" type="submit">${submitText}</button><button class="secondary-btn" type="button" id="cancelModal">انصراف</button></div>`;$('#modalBackdrop').classList.add('open');$('#cancelModal').onclick=closeModal;form.onsubmit=e=>{e.preventDefault();const data=new FormData(form);if(data.has('jalaliDate')&&String(data.get('jalaliDate')||'').trim()){const parsed=jalaliPartsToDate(data.get('jalaliDate'));if(!parsed){toast('تاریخ شمسی را به شکل ۱۴۰۵/۰۱/۰۱ وارد کن');return}data.set('date',parsed)}const result=callback(data);if(result!==false)closeModal()}}
 function closeModal(){$('#modalBackdrop').classList.remove('open')}
 $('#modalBackdrop').onclick=e=>{if(e.target.id==='modalBackdrop')closeModal()};
 function addTaskModal(date=selectedDate,initial={}){selectedDate=date;openModal('افزودن کار',taskFormFields({...initial,date,priority:initial.priority||'medium'}),'ثبت کار',f=>{tasks.unshift({id:uid(),title:f.get('title').trim(),description:f.get('description'),date:f.get('date'),priority:f.get('priority'),status:''});save();toast('کار ثبت شد')})}
@@ -500,8 +504,8 @@ function openNoteModal(n=null){
  <label style="font-size:12px;color:var(--muted)">رنگ یادداشت</label><div style="display:flex;align-items:center;gap:12px"><input style="width:64px;height:44px;padding:4px;cursor:pointer" type="color" name="color" value="${color}"><span style="font-size:11px;color:var(--muted)">رنگ پس‌زمینه و نوار کناری یادداشت</span></div>`,
  'ذخیره یادداشت',f=>{
   const data={title:String(f.get('title')||'').trim(),category:String(f.get('category')||'').trim(),body:String(f.get('body')||'').trim(),color:String(f.get('color')||'#efedff')};
-  if(!data.title){toast('لطفاً عنوان یادداشت را وارد کن');return}
-  if(!data.body){toast('لطفاً متن یادداشت را وارد کن');return}
+  if(!data.title){toast('لطفاً عنوان یادداشت را وارد کن');return false}
+  if(!data.body){toast('لطفاً متن یادداشت را وارد کن');return false}
   if(!/^#[0-9a-fA-F]{6}$/.test(data.color))data.color='#efedff';
   if(n)Object.assign(n,data);else notes.unshift({id:uid(),...data,pinned:false,createdAt:Date.now()});
   save();
@@ -602,7 +606,9 @@ function authErrorFa(err){
 function setAuthMode(mode){authMode=mode;$('#authTitle').textContent=mode==='login'?'ورود به حساب کاربری':'ساخت حساب کاربری';$('#authSubmit').textContent=mode==='login'?'ورود':'ثبت‌نام';$('#authSwitchText').firstChild.textContent=mode==='login'?'حساب کاربری نداری؟ ':'قبلاً ثبت‌نام کرده‌ای؟ ';$('#authSwitch').textContent=mode==='login'?'ثبت‌نام کن':'وارد شو';$('#authPassword').autocomplete=mode==='login'?'current-password':'new-password';setAuthMessage('')}
 $('#authSwitch').onclick=()=>setAuthMode(authMode==='login'?'signup':'login');
 $('#continueGuest').onclick=()=>{hideAuthGate();setAuthMessage('');render();toast('در حالت بدون حساب وارد DAYFLOW شدی')};
-$('#openAuthFromBackup').onclick=()=>{setAuthMode('login');showAuthGate()};
+function openLoginRegister(){setAuthMode('login');showAuthGate()}
+$$('[data-open-auth]').forEach(button=>button.addEventListener('click',openLoginRegister));
+const backupAuthButton=$('#openAuthFromBackup');if(backupAuthButton)backupAuthButton.addEventListener('click',openLoginRegister);
 $('#authForm').onsubmit=async e=>{e.preventDefault();const phone=normalizeDayflowPhone($('#authPhone').value);const password=$('#authPassword').value;if(!phone){setAuthMessage('شماره موبایل معتبر وارد کن؛ مثلاً 09121234567 یا +989121234567.');return}if(password.length<8){setAuthMessage('رمز عبور باید حداقل ۸ کاراکتر باشد.');return}$('#authSubmit').disabled=true;$('#authSubmit').textContent='لطفاً صبر کن...';setAuthMessage('');try{const email=dayflowAuthEmail(phone);let result;if(authMode==='signup')result=await supabaseClient.auth.signUp({email,password,options:{data:{phone,display_name:''}}});else result=await supabaseClient.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(result.data.session){await activateUser(result.data.session.user)}else if(authMode==='signup'){setAuthMessage('حساب ساخته شد. حالا با همین شماره و رمز عبور وارد شو.',false)}else{setAuthMessage('ورود انجام نشد؛ شماره موبایل یا رمز عبور را بررسی کن.')}}catch(err){setAuthMessage(authErrorFa(err))}finally{$('#authSubmit').disabled=false;$('#authSubmit').textContent=authMode==='login'?'ورود':'ثبت‌نام'}};
 $('#signOutBtn').onclick=async()=>{await supabaseClient.auth.signOut();activeUser=null;activeProfile=null;hideAuthGate();$('#signOutBtn').style.display='none';$('#adminNav').style.display='none';$('#adminMobileNav').style.display='none';$('.profile strong').textContent='مهمان';$('.profile small').textContent='ذخیره روی همین دستگاه';setAuthMode('login');render();toast('از حساب خارج شدی؛ می‌توانی بدون ورود ادامه بدهی')};
 async function activateUser(user){if(!user||activeUser?.id===user.id)return;activeUser=user;const {data:profile,error:profileError}=await supabaseClient.from('profiles').select('*').eq('id',user.id).single();if(profileError){activeUser=null;setAuthMessage('پروفایل کاربر پیدا نشد. اسکریپت راه‌اندازی پایگاه داده را بررسی کن.');return}activeProfile=profile;if(profile.is_blocked){await supabaseClient.auth.signOut();activeUser=null;activeProfile=null;setAuthMessage('این حساب توسط مدیر مسدود شده است.');return}
