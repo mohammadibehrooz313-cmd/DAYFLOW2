@@ -508,7 +508,21 @@ function openNoteModal(n=null){
   if(!data.body){toast('لطفاً متن یادداشت را وارد کن');return false}
   if(!/^#[0-9a-fA-F]{6}$/.test(data.color))data.color='#efedff';
   if(n)Object.assign(n,data);else notes.unshift({id:uid(),...data,pinned:false,createdAt:Date.now()});
-  save();
+  // یادداشت را مستقل و فوری در حافظه دستگاه ثبت و سپس صفحه را تازه‌سازی کن.
+  try{
+   localStorage.setItem('df_notes',JSON.stringify(notes));
+   render();
+  }catch(storageError){
+   toast('ذخیره روی این دستگاه انجام نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کن.');
+   return false;
+  }
+  // برای کاربر واردشده، ذخیره ابری یادداشت را بدون تأخیر صف انجام بده.
+  if(activeUser){
+   const payload=workspacePayload();
+   supabaseClient.from('user_data').upsert({user_id:activeUser.id,data:payload,updated_at:new Date().toISOString()},{onConflict:'user_id'})
+    .then(({error})=>{if(error)toast('یادداشت روی دستگاه ذخیره شد، اما ذخیره ابری ناموفق بود: '+(error.message||'خطای ارتباط'))})
+    .catch(()=>toast('یادداشت روی دستگاه ذخیره شد، اما ارتباط با فضای ابری برقرار نشد.'));
+  }
   toast(n?'تغییرات یادداشت ذخیره شد':'یادداشت با موفقیت ذخیره شد');
  });
 }
