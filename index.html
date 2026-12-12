@@ -231,9 +231,31 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 @media(max-width:850px){.calendar-wrap{grid-template-columns:1fr}}
 @media(max-width:520px){.calendar-day{min-height:58px;padding:6px 2px}.calendar-grid,.week-row{gap:3px}.week-cell{padding:6px 3px;min-height:100px}.week-cell .week-task{font-size:9px;padding:4px}.toolbar .field{max-width:none;flex:1}.calendar-head strong{font-size:13px}}
 
+
+.auth-gate{position:fixed;inset:0;z-index:10000;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.auth-card{width:min(100%,420px);background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:30px;box-shadow:var(--shadow);text-align:center}
+.auth-logo{margin:0 auto 12px}.auth-subtitle{font-size:12px;color:var(--muted);margin:4px 0 25px}.auth-card h2{font-size:18px;margin:0 0 20px}.auth-card form{text-align:right;display:flex;flex-direction:column;gap:10px}.auth-card label{font-size:12px;color:var(--muted)}.auth-submit{height:46px;margin-top:8px}.auth-switch{font-size:12px;color:var(--muted);margin:18px 0 5px}.auth-switch button{background:none;color:var(--primary);font:inherit}.auth-message{font-size:12px;color:var(--red);min-height:18px;line-height:1.8}.auth-hint{display:block;color:var(--muted);font-size:10px;line-height:1.8;margin-top:10px}
+.admin-users-list{display:flex;flex-direction:column;gap:9px}.admin-user{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--border);border-radius:13px}.admin-user small{display:block;color:var(--muted);font-size:10px}.admin-user button{border:0;border-radius:9px;padding:8px 11px;background:var(--red-soft);color:var(--red);font:inherit;font-size:11px}.admin-user button.unblock{background:var(--green-soft);color:var(--green)}
+@media(max-width:520px){.auth-card{padding:23px 18px}.admin-user{align-items:flex-start}.admin-user button{white-space:nowrap}}
+
 </style>
 </head>
 <body>
+<div class="auth-gate" id="authGate">
+  <div class="auth-card">
+    <div class="brand-icon auth-logo"><svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 1 0 8-8"/><path d="M4 5v5h5"/><path d="m9 12 2 2 5-6"/></svg></div>
+    <div class="brand-name">DAYFLOW</div><p class="auth-subtitle">برنامه‌ریزی برای زندگی بهتر</p>
+    <h2 id="authTitle">ورود به حساب کاربری</h2>
+    <form id="authForm">
+      <label>شماره موبایل</label><input class="field" id="authPhone" type="tel" autocomplete="tel" placeholder="مثلاً 09121234567 یا +989121234567" required>
+      <label>رمز عبور</label><input class="field" id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="حداقل ۸ کاراکتر" required>
+      <button class="primary-btn auth-submit" id="authSubmit" type="submit">ورود</button>
+    </form>
+    <p class="auth-switch" id="authSwitchText">حساب کاربری نداری؟ <button type="button" id="authSwitch">ثبت‌نام کن</button></p>
+    <p class="auth-message" id="authMessage"></p>
+    <small class="auth-hint">ثبت‌نام و ورود با شماره موبایل و رمز عبور انجام می‌شود؛ بدون پیامک و بدون نیاز به ایمیل واقعی.</small>
+  </div>
+</div>
 <div class="app">
 <aside class="sidebar">
 <div class="brand">
@@ -252,6 +274,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <button data-page="habits"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/><path d="M4 4h5M4 20h5"/></svg>عادت‌ها</button>
 <button data-page="reports"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="M8 15v-4M13 15V7M18 15V3"/></svg>گزارش عملکرد</button>
 <button data-page="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>درباره ما</button>
+<button data-page="admin" id="adminNav" style="display:none"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V8l7-5 7 5v12M9 20v-6h6v6"/></svg>پنل مدیریت</button>
 <button data-page="backup"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>پشتیبان‌گیری</button>
 </nav>
 </div>
@@ -261,7 +284,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <main class="main">
 <header class="topbar">
 <div class="welcome"><h1 id="welcome">روزت بخیر!</h1><p>هر قدم کوچک، تو را به هدف نزدیک‌تر می‌کند.</p></div>
-<div class="top-actions"><div class="date-pill" id="todayDate"></div><button class="icon-btn" id="themeToggle" aria-label="تغییر تم"><svg viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"/></svg></button></div>
+<div class="top-actions"><div class="date-pill" id="todayDate"></div><button class="text-btn" id="signOutBtn" style="display:none">خروج</button><button class="icon-btn" id="themeToggle" aria-label="تغییر تم"><svg viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"/></svg></button></div>
 </header>
 
 <section class="section active" id="dashboard">
@@ -351,6 +374,16 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
     <div style="border-top:1px solid var(--border);margin-top:24px;padding-top:18px"><h3>ارتباط با ما</h3><p style="font-size:12px;color:var(--muted);line-height:2">برای ارتباط، از اطلاعات تماس ثبت‌شده در بخش مشخصات استفاده کنید.</p><div id="aboutContact" style="font-size:13px;color:var(--primary)">هنوز راه ارتباطی ثبت نشده است.</div></div>
   </div>
 </section>
+<section class="section" id="admin">
+  <div class="section-heading"><h2>پنل مدیریت DAYFLOW</h2><p>مدیریت کاربران و نظارت بر وضعیت سامانه.</p></div>
+  <div class="section-banner"><span>مدیریت هوشمند، تجربه بهتر برای همه کاربران</span></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-label">کل کاربران</div><div class="stat-num" id="adminTotalUsers">۰</div></div>
+    <div class="stat"><div class="stat-label">کاربران فعال</div><div class="stat-num" id="adminActiveUsers">۰</div></div>
+    <div class="stat"><div class="stat-label">مسدودشده</div><div class="stat-num" id="adminBlockedUsers">۰</div></div>
+  </div>
+  <div class="panel"><div class="panel-head"><h3>مدیریت حساب‌های کاربری</h3><button class="text-btn" id="refreshAdminUsers">بروزرسانی</button></div><input class="field" id="adminUserSearch" placeholder="جست‌وجو با شماره موبایل..." style="margin-bottom:14px"><div id="adminUsersList" class="admin-users-list">در حال دریافت اطلاعات...</div></div>
+</section>
 <section class="section" id="backup">
   <div class="section-heading"><h2>پشتیبان‌گیری و بازیابی</h2><p>یک نسخه از اطلاعاتت نگه دار تا در صورت نیاز دوباره آن‌ها را بازیابی کنی.</p></div>
   <div class="section-banner"><span>اطلاعاتت را امن نگه دار و همیشه همراه داشته باش</span></div>
@@ -372,7 +405,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <button data-page="reminders" aria-label="یادآوری‌ها"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/></svg></button>
 <button class="hamburger" id="mobileMoreBtn" aria-label="بخش‌های بیشتر"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 </nav>
-<div class="mobile-more" id="mobileMore"><button data-page="calendar">تقویم شمسی</button><button data-page="habits">عادت‌ها</button><button data-page="reports">گزارش عملکرد</button><button data-page="about">درباره ما</button><button data-page="backup">پشتیبان‌گیری</button></div>
+<div class="mobile-more" id="mobileMore"><button data-page="calendar">تقویم شمسی</button><button data-page="habits">عادت‌ها</button><button data-page="reports">گزارش عملکرد</button><button data-page="about">درباره ما</button><button data-page="backup">پشتیبان‌گیری</button><button data-page="admin" id="adminMobileNav" style="display:none">پنل مدیریت</button></div>
 
 <div class="modal-backdrop" id="modalBackdrop"><div class="modal"><h3 id="modalTitle">ایجاد مورد جدید</h3><form id="modalForm"></form></div></div>
 
@@ -380,7 +413,12 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <div class="toast" id="toast"></div>
 
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL = "https://jjqewfveztwrhlpzslvf.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_quWkTV24QpiMm0y9sRiqhw_duYTyj3y";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+let activeUser = null, activeProfile = null, cloudSyncTimer = null, authMode = "login";
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const load=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}};
@@ -426,7 +464,9 @@ function render(){
  $('#allReminders').innerHTML=reminders.length?reminders.map(reminderHTML).join(''):empty('یادآوری‌ای ثبت نشده.');
  renderCalendar();renderHabits();renderReports();renderSelectedDay();
 }
-function save(){localStorage.setItem('df_tasks',JSON.stringify(tasks));localStorage.setItem('df_notes',JSON.stringify(notes));localStorage.setItem('df_reminders',JSON.stringify(reminders));localStorage.setItem('df_habits',JSON.stringify(habits));render()}
+function workspacePayload(){return {tasks,notes,reminders,habits,theme,about:load('df_about',{})}}
+function save(){localStorage.setItem('df_tasks',JSON.stringify(tasks));localStorage.setItem('df_notes',JSON.stringify(notes));localStorage.setItem('df_reminders',JSON.stringify(reminders));localStorage.setItem('df_habits',JSON.stringify(habits));render();queueCloudSave()}
+function queueCloudSave(){if(!activeUser)return;clearTimeout(cloudSyncTimer);cloudSyncTimer=setTimeout(async()=>{const {error}=await supabaseClient.from('user_data').upsert({user_id:activeUser.id,data:workspacePayload(),updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)toast('ذخیره آنلاین انجام نشد؛ اتصال را بررسی کن')},450)}
 function setTask(id,status){const t=tasks.find(x=>x.id===id);if(!t)return;t.status=t.status===status?'':status;save()}
 function deleteTask(id){tasks=tasks.filter(x=>x.id!==id);save();toast('کار حذف شد')}
 function deleteNote(id){notes=notes.filter(x=>x.id!==id);save();toast('یادداشت حذف شد')}
@@ -504,7 +544,7 @@ $('#importBackup').onchange=async e=>{const file=e.target.files[0];if(!file)retu
 
 function navigate(page){$$('.section').forEach(s=>s.classList.toggle('active',s.id===page));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#mobileMore')?.classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});if(page==='calendar'){renderCalendar();renderSelectedDay()}if(page==='about')renderAbout()}
 $$('[data-page]').forEach(b=>b.onclick=()=>navigate(b.dataset.page));$$('[data-goto]').forEach(b=>b.onclick=()=>navigate(b.dataset.goto));
-$('#themeToggle').onclick=()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;localStorage.setItem('df_theme',theme)};
+$('#themeToggle').onclick=()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;localStorage.setItem('df_theme',theme);queueCloudSave()};
 const now=new Date();$('#todayDate').textContent=jalali(now,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const hour=now.getHours();$('#welcome').textContent=hour<12?'صبح بخیر!':hour<18?'روزت بخیر!':'شب بخیر!';
 $$('[data-page="tasks"]').forEach(()=>{});$('#allTasks').insertAdjacentHTML('beforebegin',`<div class="filter-row"><button class="filter-chip active" data-filter="all">همه</button><button class="filter-chip" data-filter="open">در انتظار</button><button class="filter-chip" data-filter="done">انجام‌شده</button><button class="filter-chip" data-filter="overdue">عقب‌افتاده</button><button class="filter-chip" id="moveOverdue">انتقال عقب‌افتاده‌ها به امروز</button></div>`);
@@ -516,11 +556,27 @@ $('#mobileMoreBtn').onclick=()=>$('#mobileMore').classList.toggle('open');
 document.addEventListener('click',e=>{if(!e.target.closest('#mobileMore')&&!e.target.closest('#mobileMoreBtn'))$('#mobileMore').classList.remove('open')});
 // مشخصات بخش درباره ما
 function renderAbout(){const a=load('df_about',{});$('#aboutName').value=a.name||'';$('#aboutRole').value=a.role||'';$('#aboutEmail').value=a.email||'';$('#aboutPhone').value=a.phone||'';$('#aboutBio').value=a.bio||'';if(a.photo)$('#aboutPhotoBox').innerHTML=`<img src="${a.photo}" alt="تصویر پروفایل">`;$('#aboutContact').textContent=[a.email,a.phone].filter(Boolean).join('  |  ')||'هنوز راه ارتباطی ثبت نشده است.'}
-$('#saveAbout').onclick=()=>{const a={...load('df_about',{}),name:$('#aboutName').value.trim(),role:$('#aboutRole').value.trim(),email:$('#aboutEmail').value.trim(),phone:$('#aboutPhone').value.trim(),bio:$('#aboutBio').value.trim()};try{localStorage.setItem('df_about',JSON.stringify(a));renderAbout();toast('مشخصات ذخیره شد')}catch(e){toast('ذخیره‌سازی انجام نشد')}};
-$('#aboutPhoto').onchange=e=>{const file=e.target.files[0];if(!file)return;if(file.size>1500000){toast('حجم تصویر باید کمتر از ۱.۵ مگابایت باشد');return}const reader=new FileReader();reader.onload=()=>{const a=load('df_about',{});a.photo=reader.result;try{localStorage.setItem('df_about',JSON.stringify(a));renderAbout();toast('تصویر پروفایل ذخیره شد')}catch(err){toast('حجم تصویر برای ذخیره‌سازی زیاد است')}};reader.readAsDataURL(file)};
+$('#saveAbout').onclick=()=>{const a={...load('df_about',{}),name:$('#aboutName').value.trim(),role:$('#aboutRole').value.trim(),email:$('#aboutEmail').value.trim(),phone:$('#aboutPhone').value.trim(),bio:$('#aboutBio').value.trim()};try{localStorage.setItem('df_about',JSON.stringify(a));renderAbout();queueCloudSave();toast('مشخصات ذخیره شد')}catch(e){toast('ذخیره‌سازی انجام نشد')}};
+$('#aboutPhoto').onchange=e=>{const file=e.target.files[0];if(!file)return;if(file.size>1500000){toast('حجم تصویر باید کمتر از ۱.۵ مگابایت باشد');return}const reader=new FileReader();reader.onload=()=>{const a=load('df_about',{});a.photo=reader.result;try{localStorage.setItem('df_about',JSON.stringify(a));renderAbout();queueCloudSave();toast('تصویر پروفایل ذخیره شد')}catch(err){toast('حجم تصویر برای ذخیره‌سازی زیاد است')}};reader.readAsDataURL(file)};
 renderAbout();
 
-render();
+function normalizeDayflowPhone(raw){let p=String(raw||'').trim().replace(/[\s()-]/g,'');if(/^09\d{9}$/.test(p))p='+98'+p.slice(1);else if(/^9\d{9}$/.test(p))p='+98'+p;return /^\+[1-9]\d{7,14}$/.test(p)?p:null}
+function dayflowAuthEmail(phone){return 'df-'+phone.replace(/\D/g,'')+'@example.com'}
+function setAuthMessage(message,isError=true){const el=$('#authMessage');el.textContent=message||'';el.style.color=isError?'var(--red)':'var(--green)'}
+function setAuthMode(mode){authMode=mode;$('#authTitle').textContent=mode==='login'?'ورود به حساب کاربری':'ساخت حساب کاربری';$('#authSubmit').textContent=mode==='login'?'ورود':'ثبت‌نام';$('#authSwitchText').firstChild.textContent=mode==='login'?'حساب کاربری نداری؟ ':'قبلاً ثبت‌نام کرده‌ای؟ ';$('#authSwitch').textContent=mode==='login'?'ثبت‌نام کن':'وارد شو';$('#authPassword').autocomplete=mode==='login'?'current-password':'new-password';setAuthMessage('')}
+$('#authSwitch').onclick=()=>setAuthMode(authMode==='login'?'signup':'login');
+$('#authForm').onsubmit=async e=>{e.preventDefault();const phone=normalizeDayflowPhone($('#authPhone').value);const password=$('#authPassword').value;if(!phone){setAuthMessage('شماره موبایل معتبر وارد کن؛ مثلاً 09121234567 یا +989121234567.');return}if(password.length<8){setAuthMessage('رمز عبور باید حداقل ۸ کاراکتر باشد.');return}$('#authSubmit').disabled=true;$('#authSubmit').textContent='لطفاً صبر کن...';setAuthMessage('');try{const email=dayflowAuthEmail(phone);let result;if(authMode==='signup')result=await supabaseClient.auth.signUp({email,password,options:{data:{phone,display_name:''}}});else result=await supabaseClient.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(result.data.session){await activateUser(result.data.session.user)}else if(authMode==='signup'){setAuthMessage('حساب ایجاد شد. برای ورود، تأیید ایمیل باید در تنظیمات Supabase خاموش باشد؛ تنظیم را بررسی کن و دوباره وارد شو.')}else{setAuthMessage('ورود انجام نشد؛ شماره موبایل یا رمز عبور را بررسی کن.')}}catch(err){setAuthMessage(err.message||'عملیات انجام نشد')}finally{$('#authSubmit').disabled=false;$('#authSubmit').textContent=authMode==='login'?'ورود':'ثبت‌نام'}};
+$('#signOutBtn').onclick=async()=>{await supabaseClient.auth.signOut();activeUser=null;activeProfile=null;$('#authGate').style.display='flex';$('#signOutBtn').style.display='none';$('#adminNav').style.display='none';$('#adminMobileNav').style.display='none';setAuthMode('login')};
+async function activateUser(user){if(!user||activeUser?.id===user.id)return;activeUser=user;const {data:profile,error:profileError}=await supabaseClient.from('profiles').select('*').eq('id',user.id).single();if(profileError){activeUser=null;setAuthMessage('پروفایل کاربر پیدا نشد. اسکریپت راه‌اندازی پایگاه داده را بررسی کن.');return}activeProfile=profile;if(profile.is_blocked){await supabaseClient.auth.signOut();activeUser=null;activeProfile=null;setAuthMessage('این حساب توسط مدیر مسدود شده است.');return}
+ const {data:row,error}=await supabaseClient.from('user_data').select('data').eq('user_id',user.id).maybeSingle();if(error){setAuthMessage('دریافت اطلاعات حساب انجام نشد: '+error.message);return}
+ if(row?.data){const d=row.data;tasks=Array.isArray(d.tasks)?d.tasks:[];notes=Array.isArray(d.notes)?d.notes:[];reminders=Array.isArray(d.reminders)?d.reminders:[];habits=Array.isArray(d.habits)?d.habits:[];if(d.theme==='dark'||d.theme==='light')theme=d.theme;if(d.about)localStorage.setItem('df_about',JSON.stringify(d.about));}
+ else {const migrated=localStorage.getItem('df_legacy_migrated');if(!migrated){tasks=load('df_tasks',[]);notes=load('df_notes',[]);reminders=load('df_reminders',[]);habits=load('df_habits',[]);localStorage.setItem('df_legacy_migrated','1')}else{tasks=[];notes=[];reminders=[];habits=[];localStorage.setItem('df_about','{}')}await supabaseClient.from('user_data').upsert({user_id:user.id,data:workspacePayload()},{onConflict:'user_id'})}
+ localStorage.setItem('df_tasks',JSON.stringify(tasks));localStorage.setItem('df_notes',JSON.stringify(notes));localStorage.setItem('df_reminders',JSON.stringify(reminders));localStorage.setItem('df_habits',JSON.stringify(habits));document.documentElement.dataset.theme=theme;localStorage.setItem('df_theme',theme);$('#authGate').style.display='none';$('#signOutBtn').style.display='inline-block';$('#adminNav').style.display=profile.role==='admin'?'flex':'none';$('#adminMobileNav').style.display=profile.role==='admin'?'block':'none';$('.profile strong').textContent=profile.display_name||profile.phone||user.user_metadata?.phone||'حساب کاربری';$('.profile small').textContent=profile.role==='admin'?'مدیر DAYFLOW':'کاربر DAYFLOW';renderAbout();render();if(profile.role==='admin')loadAdminUsers()}
+async function loadAdminUsers(){if(activeProfile?.role!=='admin')return;$('#adminUsersList').textContent='در حال دریافت اطلاعات...';const {data,error}=await supabaseClient.from('profiles').select('id,phone,role,is_blocked,created_at').order('created_at',{ascending:false});if(error){$('#adminUsersList').textContent='خطا در دریافت کاربران: '+error.message;return}const all=data||[];$('#adminTotalUsers').textContent=fa(all.length);$('#adminActiveUsers').textContent=fa(all.filter(x=>!x.is_blocked).length);$('#adminBlockedUsers').textContent=fa(all.filter(x=>x.is_blocked).length);const q=$('#adminUserSearch').value.trim();const rows=all.filter(x=>(x.phone||'').includes(q));$('#adminUsersList').innerHTML=rows.length?rows.map(u=>`<div class="admin-user"><div><strong>${esc(u.phone||'بدون شماره')}</strong><small>${u.role==='admin'?'مدیر':'کاربر'} · ${u.is_blocked?'مسدود':'فعال'}</small></div>${u.role==='admin'?'':`<button class="${u.is_blocked?'unblock':''}" onclick="toggleUserBlock('${u.id}',${!u.is_blocked})">${u.is_blocked?'رفع مسدودی':'مسدودسازی'}</button>`}</div>`).join(''):empty('کاربری پیدا نشد.')}
+async function toggleUserBlock(id,blocked){const {error}=await supabaseClient.from('profiles').update({is_blocked:blocked}).eq('id',id);if(error){toast('تغییر وضعیت انجام نشد: '+error.message);return}toast(blocked?'کاربر مسدود شد':'مسدودی کاربر برداشته شد');loadAdminUsers()}
+$('#refreshAdminUsers').onclick=loadAdminUsers;$('#adminUserSearch').oninput=()=>loadAdminUsers();
+async function startApp(){if(SUPABASE_URL.includes('YOUR_')||SUPABASE_ANON_KEY.includes('YOUR_')){setAuthMessage('ابتدا آدرس پروژه و کلید عمومی Supabase را در ابتدای کد وارد کن.');return}const {data:{session}}=await supabaseClient.auth.getSession();if(session)await activateUser(session.user);else $('#authGate').style.display='flex';supabaseClient.auth.onAuthStateChange((event,session)=>{if(session&&event==='SIGNED_IN')setTimeout(()=>activateUser(session.user),0);if(!session&&event==='SIGNED_OUT'){activeUser=null;activeProfile=null;$('#authGate').style.display='flex'}})}
+startApp();
 </script>
 
 </body>
