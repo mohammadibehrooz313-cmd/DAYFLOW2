@@ -7,9 +7,7 @@
 <meta name="theme-color" content="#f6f7fb">
 <title>DAYFLOW | برنامه‌ریز شخصی</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css">
 
 <style>
 :root{
@@ -29,8 +27,8 @@
 --red:#ff8991;--red-soft:#472c35;
 --shadow:0 8px 35px rgba(0,0,0,.12)
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Vazirmatn",sans-serif;transition:.2s}
+*{box-sizing:border-box;font-family:"Vazir",sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Vazir",sans-serif;transition:.2s}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -131,6 +129,22 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .view-modal{max-height:85vh;overflow-y:auto}
 .view-content{font-size:14px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);padding:12px 0}
 .mobile-menu{display:none}
+.hamburger{position:relative}
+.mobile-more{display:none;position:fixed;bottom:78px;left:14px;z-index:9;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:8px;box-shadow:var(--shadow);min-width:190px}
+.mobile-more.open{display:flex;flex-direction:column;gap:4px}
+.mobile-more button{border:0;background:transparent;color:var(--text);text-align:right;padding:12px;border-radius:10px;font-size:12px}
+.mobile-more button:hover,.mobile-more button.active{background:var(--primary-soft);color:var(--primary)}
+.section-banner{height:104px;border-radius:18px;margin:0 0 22px;position:relative;overflow:hidden;background:linear-gradient(115deg,var(--primary-soft),var(--surface));border:1px solid var(--border);display:flex;align-items:center;padding:20px 25px}
+.section-banner:before,.section-banner:after{content:"";position:absolute;border-radius:50%;border:1px solid var(--primary);opacity:.18}
+.section-banner:before{width:150px;height:150px;left:7%;top:-85px;box-shadow:0 0 0 18px var(--primary-soft),0 0 0 38px transparent}
+.section-banner:after{width:85px;height:85px;left:18%;bottom:-55px}
+.section-banner span{position:relative;z-index:1;color:var(--primary);font-size:13px;font-weight:600;letter-spacing:.2px}
+.profile-card{display:grid;grid-template-columns:130px 1fr;gap:22px;align-items:center}
+.profile-photo{width:116px;height:116px;border-radius:28px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;overflow:hidden;font-size:32px;font-weight:700}
+.profile-photo img{width:100%;height:100%;object-fit:cover}
+.about-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.persian-date{direction:ltr;text-align:right}
+@media(max-width:520px){.section-banner{height:82px;padding:15px 18px;margin-bottom:17px}.section-banner span{font-size:11px}.profile-card{grid-template-columns:1fr;text-align:center;justify-items:center}.about-fields{grid-template-columns:1fr}.mobile-menu{justify-content:space-between}.mobile-menu button{min-width:42px}}
 .toast{position:fixed;bottom:25px;left:25px;background:var(--text);color:var(--surface);padding:13px 20px;border-radius:13px;font-size:12px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:20}
 .toast.show{opacity:1;transform:translateY(0)}
 @media(max-width:1100px){.sidebar{width:215px}.main{padding:25px}.content-grid{grid-template-columns:1fr}}
@@ -237,6 +251,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <button data-page="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>تقویم شمسی</button>
 <button data-page="habits"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/><path d="M4 4h5M4 20h5"/></svg>عادت‌ها</button>
 <button data-page="reports"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="M8 15v-4M13 15V7M18 15V3"/></svg>گزارش عملکرد</button>
+<button data-page="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>درباره ما</button>
 <button data-page="backup"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>پشتیبان‌گیری</button>
 </nav>
 </div>
@@ -259,18 +274,17 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 
 <div class="content-grid">
 <div class="panel">
-<div class="panel-head"><h3>کارهای امروز</h3><button class="text-btn" data-goto="tasks">مشاهده همه</button></div>
-<form class="task-input" id="quickTaskForm"><input class="field" id="quickTask" placeholder="چه کاری می‌خوای انجام بدی؟" required><button class="primary-btn">افزودن</button></form>
+<div class="panel-head"><h3>کارهای امروز</h3><div style="display:flex;gap:10px;align-items:center"><button class="text-btn" id="dashboardAddTask">+ افزودن</button><button class="text-btn" data-goto="tasks">مشاهده همه</button></div></div>
 <div class="task-list" id="dashboardTasks"></div>
 </div>
 
 <div style="display:flex;flex-direction:column;gap:22px">
 <div class="panel">
-<div class="panel-head"><h3>یادداشت‌های اخیر</h3><button class="text-btn" id="dashboardAddNote">+ افزودن</button></div>
+<div class="panel-head"><h3>یادداشت‌های اخیر</h3><div style="display:flex;gap:10px;align-items:center"><button class="text-btn" id="dashboardAddNote">+ افزودن</button><button class="text-btn" data-goto="notes">مشاهده همه</button></div></div>
 <div class="note-list" id="dashboardNotes"></div>
 </div>
 <div class="panel">
-<div class="panel-head"><h3>یادآوری‌ها</h3><button class="text-btn" id="dashboardAddReminder">+ افزودن</button></div>
+<div class="panel-head"><h3>یادآوری‌ها</h3><div style="display:flex;gap:10px;align-items:center"><button class="text-btn" id="dashboardAddReminder">+ افزودن</button><button class="text-btn" data-goto="reminders">مشاهده همه</button></div></div>
 <div class="reminder-list" id="dashboardReminders"></div>
 </div>
 </div>
@@ -278,21 +292,25 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 
 <section class="section" id="tasks">
 <div class="section-heading"><h2>کارهای من</h2><p>قدم به قدم پیش برو.</p></div>
+  <div class="section-banner"><span>برنامه‌ریزی دقیق، قدم‌های کوچک و پیشرفت مداوم</span></div>
 <div class="panel"><form class="task-input" id="taskForm"><input class="field" id="taskInput" placeholder="عنوان کار جدید..." required><button class="primary-btn">ثبت کار</button></form><div class="task-list" id="allTasks"></div></div>
 </section>
 
 <section class="section" id="notes">
 <div class="section-heading"><h2>یادداشت‌های من</h2><p>ایده‌ها و فکرهایی که ارزش نگه داشتن دارند.</p></div>
+  <div class="section-banner"><span>ایده‌هایت را ثبت کن تا هیچ فکری گم نشود</span></div>
 <div class="panel"><div class="task-input"><input class="field" id="noteSearch" placeholder="جست‌وجو در یادداشت‌ها..."><button class="primary-btn" id="addNoteBtn">یادداشت جدید</button></div><div class="note-list" id="allNotes"></div></div>
 </section>
 
 <section class="section" id="reminders">
 <div class="section-heading"><h2>یادآوری‌ها</h2><p>چیزهای مهمی که نمی‌خواهی فراموش کنی.</p></div>
+  <div class="section-banner"><span>زمان‌بندی هوشمند برای کارهای مهم</span></div>
 <div class="panel"><button class="primary-btn" style="height:44px;margin-bottom:20px" id="addReminderBtn">+ یادآوری جدید</button><div class="reminder-list" id="allReminders"></div></div>
 </section>
 
 <section class="section" id="calendar">
   <div class="section-heading"><h2>تقویم شمسی</h2><p>برنامه‌ها و وظایف هر روز را در نمای ماهانه یا هفتگی ببین.</p></div>
+  <div class="section-banner"><span>نمایی روشن از روزها و برنامه‌ها</span></div>
   <div class="panel">
     <div class="toolbar">
       <div class="calendar-head" style="flex:1;margin:0">
@@ -309,10 +327,12 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 </section>
 <section class="section" id="habits">
   <div class="section-heading"><h2>عادت‌های روزانه</h2><p>با ثبت روزانه، استمرار خودت را دنبال کن.</p></div>
+  <div class="section-banner"><span>تداوم عادت‌های کوچک، تغییرهای بزرگ می‌سازد</span></div>
   <div class="panel"><div class="task-input"><input class="field" id="habitName" placeholder="مثلاً مطالعه، ورزش، نوشیدن آب"><button class="primary-btn" id="addHabit">افزودن عادت</button></div><div class="habit-grid" id="habitList"></div></div>
 </section>
 <section class="section" id="reports">
   <div class="section-heading"><h2>گزارش عملکرد</h2><p>نگاهی به روند انجام وظایف در روزهای اخیر.</p></div>
+  <div class="section-banner"><span>مسیر پیشرفتت را ببین و ادامه بده</span></div>
   <div class="stats">
     <div class="stat"><div class="stat-label">کل کارها</div><div class="stat-num" id="reportTotal">۰</div></div>
     <div class="stat"><div class="stat-label">تکمیل‌شده</div><div class="stat-num" id="reportDone">۰</div></div>
@@ -320,8 +340,20 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
   </div>
   <div class="panel"><div class="panel-head"><h3>کارهای تکمیل‌شده در ۷ روز اخیر</h3></div><div class="report-bars" id="reportChart"></div></div>
 </section>
+<section class="section" id="about">
+  <div class="section-heading"><h2>درباره ما</h2><p>معرفی و راه‌های ارتباطی.</p></div>
+  <div class="section-banner"><span>فضایی برای معرفی شما و راه‌های ارتباطی</span></div>
+  <div class="panel">
+    <div class="profile-card">
+      <div><div class="profile-photo" id="aboutPhotoBox">D</div><label class="text-btn" style="display:block;margin-top:10px;cursor:pointer">انتخاب تصویر پروفایل<input id="aboutPhoto" type="file" accept="image/*" hidden></label></div>
+      <div><h3 style="margin-top:0">مشخصات</h3><div class="about-fields"><input class="field" id="aboutName" placeholder="نام و نام خانوادگی"><input class="field" id="aboutRole" placeholder="عنوان یا تخصص"><input class="field" id="aboutEmail" placeholder="ایمیل یا راه ارتباطی"><input class="field" id="aboutPhone" placeholder="شماره تماس"></div><textarea class="field" id="aboutBio" style="margin-top:12px;min-height:90px" placeholder="چند خط درباره خودتان..."></textarea><button class="primary-btn" id="saveAbout" style="height:42px;margin-top:10px">ذخیره مشخصات</button></div>
+    </div>
+    <div style="border-top:1px solid var(--border);margin-top:24px;padding-top:18px"><h3>ارتباط با ما</h3><p style="font-size:12px;color:var(--muted);line-height:2">برای ارتباط، از اطلاعات تماس ثبت‌شده در بخش مشخصات استفاده کنید.</p><div id="aboutContact" style="font-size:13px;color:var(--primary)">هنوز راه ارتباطی ثبت نشده است.</div></div>
+  </div>
+</section>
 <section class="section" id="backup">
   <div class="section-heading"><h2>پشتیبان‌گیری و بازیابی</h2><p>یک نسخه از اطلاعاتت نگه دار تا در صورت نیاز دوباره آن‌ها را بازیابی کنی.</p></div>
+  <div class="section-banner"><span>اطلاعاتت را امن نگه دار و همیشه همراه داشته باش</span></div>
   <div class="panel">
     <h3 style="margin-top:0">پشتیبان‌گیری از DAYFLOW</h3>
     <p style="font-size:12px;color:var(--muted);line-height:2">تمام وظایف، یادداشت‌ها، یادآوری‌ها، عادت‌ها و تنظیمات در یک فایل JSON ذخیره می‌شوند.</p>
@@ -338,7 +370,9 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <button data-page="tasks" aria-label="کارها"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></button>
 <button data-page="notes" aria-label="یادداشت‌ها"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></button>
 <button data-page="reminders" aria-label="یادآوری‌ها"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/></svg></button>
+<button class="hamburger" id="mobileMoreBtn" aria-label="بخش‌های بیشتر"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 </nav>
+<div class="mobile-more" id="mobileMore"><button data-page="calendar">تقویم شمسی</button><button data-page="habits">عادت‌ها</button><button data-page="reports">گزارش عملکرد</button><button data-page="about">درباره ما</button><button data-page="backup">پشتیبان‌گیری</button></div>
 
 <div class="modal-backdrop" id="modalBackdrop"><div class="modal"><h3 id="modalTitle">ایجاد مورد جدید</h3><form id="modalForm"></form></div></div>
 
@@ -367,7 +401,7 @@ function priorityLabel(p){return p==='high'?'زیاد':p==='medium'?'متوسط'
 function taskHTML(t){
  const due=t.date?`<span>📅 ${esc(jalali(parseISO(t.date),{day:'numeric',month:'short'}))}</span>`:'';
  return `<div class="task ${t.status==='done'?'done':t.status==='skipped'?'skipped':''}">
- <div class="task-main"><span class="task-title">${esc(t.title)}</span><div class="task-meta"><span class="priority ${esc(t.priority||'low')}">اولویت ${priorityLabel(t.priority||'low')}</span>${due}</div></div>
+ <div class="task-main"><span class="task-title">${esc(t.title)}</span>${t.description?`<div style="font-size:11px;color:var(--muted);margin-top:4px">${esc(t.description)}</div>`:''}<div class="task-meta"><span class="priority ${esc(t.priority||'low')}">اولویت ${priorityLabel(t.priority||'low')}</span>${due}</div></div>
  <div class="task-actions"><button class="mini-btn check ${t.status==='done'?'selected':''}" title="انجام شد" onclick="setTask('${t.id}','done')">${iconCheck()}</button>
  <button class="mini-btn cross ${t.status==='skipped'?'selected':''}" title="انجام نشد" onclick="setTask('${t.id}','skipped')"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
  <button class="mini-btn" title="ویرایش" onclick="editTask('${t.id}')">✎</button>
@@ -376,7 +410,7 @@ function taskHTML(t){
 function noteHTML(n){return `<div class="note ${n.pinned?'pinned':''}" style="${n.color?`background:${esc(n.color)}22`:''}">
  <div class="note-top"><strong>${esc(n.title)}</strong><div class="note-tools"><button class="delete-btn" onclick="togglePin('${n.id}')">${n.pinned?'📌':'سنجاق'}</button><button class="delete-btn" onclick="editNote('${n.id}')">ویرایش</button><button class="delete-btn" onclick="deleteNote('${n.id}')">حذف</button></div></div>
  <div class="note-category">${esc(n.category||'بدون دسته‌بندی')}</div><p>${esc(n.body)}</p></div>`}
-function reminderHTML(r){return `<div class="reminder"><span class="reminder-icon">♧</span><div style="flex:1;min-width:0"><strong>${esc(r.title)}</strong><small>${r.date?esc(new Date(r.date).toLocaleString('fa-IR')):'بدون زمان مشخص'}</small>${r.body?`<p>${esc(r.body)}</p>`:''}</div><button class="delete-btn" onclick="deleteReminder('${r.id}')">حذف</button></div>`}
+function reminderHTML(r){const when=r.date?`${jalali(parseISO(r.date),{year:'numeric',month:'long',day:'numeric'})}${r.time?' - '+esc(r.time):''}`:'بدون زمان مشخص';return `<div class="reminder"><span class="reminder-icon">♧</span><div style="flex:1;min-width:0"><strong>${esc(r.title)}</strong><small>${when}</small>${r.body?`<p>${esc(r.body)}</p>`:''}</div><button class="delete-btn" onclick="deleteReminder('${r.id}')">حذف</button></div>`}
 function render(){
  const done=tasks.filter(t=>t.status==='done').length,pct=tasks.length?Math.round(done/tasks.length*100):0;
  $('#totalStat').textContent=fa(tasks.length);$('#doneStat').textContent=fa(done);$('#remStat').textContent=fa(reminders.length);
@@ -397,22 +431,26 @@ function setTask(id,status){const t=tasks.find(x=>x.id===id);if(!t)return;t.stat
 function deleteTask(id){tasks=tasks.filter(x=>x.id!==id);save();toast('کار حذف شد')}
 function deleteNote(id){notes=notes.filter(x=>x.id!==id);save();toast('یادداشت حذف شد')}
 function deleteReminder(id){reminders=reminders.filter(x=>x.id!==id);save();toast('یادآوری حذف شد')}
+function digitsToEn(v){return String(v||'').replace(/[۰-۹٠-٩]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)>=0?String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)) : String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))}
+function jalaliPartsToDate(value){const raw=digitsToEn(value).trim().replace(/[.-]/g,'/');const m=raw.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);if(!m)return null;const jy=+m[1],jm=+m[2],jd=+m[3];if(jm<1||jm>12||jd<1||jd>(jm<=6?31:jm<=11?30:30))return null;const start=new Date(jy+621,2,19);for(let i=0;i<370;i++){const d=new Date(start);d.setDate(start.getDate()+i);const parts=new Intl.DateTimeFormat('en-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d);const o={};parts.forEach(x=>o[x.type]=x.value);if(+o.year===jy&&+o.month===jm&&+o.day===jd)return isoDate(d)}return null}
+function toJalaliInput(iso){return iso?jalali(parseISO(iso),{year:'numeric',month:'2-digit',day:'2-digit'}).replace(/-/g,'/') : ''}
 function taskFormFields(t={}){return `<input class="field" name="title" placeholder="عنوان کار" value="${esc(t.title||'')}" required>
-<label style="font-size:12px;color:var(--muted)">تاریخ انجام</label><input class="field" type="date" name="date" value="${esc(t.date||selectedDate||isoDate(new Date()))}">
+<textarea class="field" name="description" placeholder="مشخصات و توضیحات کار">${esc(t.description||'')}</textarea>
+<label style="font-size:12px;color:var(--muted)">تاریخ انجام (شمسی)</label><input class="field persian-date" name="jalaliDate" placeholder="۱۴۰۵/۰۱/۰۱" value="${esc(toJalaliInput(t.date||selectedDate||isoDate(new Date())))}" inputmode="numeric" required>
 <label style="font-size:12px;color:var(--muted)">اولویت</label><select class="field" name="priority"><option value="low" ${t.priority==='low'?'selected':''}>کم</option><option value="medium" ${t.priority==='medium'?'selected':''}>متوسط</option><option value="high" ${t.priority==='high'?'selected':''}>زیاد</option></select>`}
-function openModal(title,fields,submitText,callback){$('#modalTitle').textContent=title;const form=$('#modalForm');form.innerHTML=fields+`<div class="modal-actions"><button class="primary-btn" type="submit">${submitText}</button><button class="secondary-btn" type="button" id="cancelModal">انصراف</button></div>`;$('#modalBackdrop').classList.add('open');$('#cancelModal').onclick=closeModal;form.onsubmit=e=>{e.preventDefault();callback(new FormData(form));closeModal()}}
+function openModal(title,fields,submitText,callback){$('#modalTitle').textContent=title;const form=$('#modalForm');form.innerHTML=fields+`<div class="modal-actions"><button class="primary-btn" type="submit">${submitText}</button><button class="secondary-btn" type="button" id="cancelModal">انصراف</button></div>`;$('#modalBackdrop').classList.add('open');$('#cancelModal').onclick=closeModal;form.onsubmit=e=>{e.preventDefault();const data=new FormData(form);if(data.has('jalaliDate')&&String(data.get('jalaliDate')||'').trim()){const parsed=jalaliPartsToDate(data.get('jalaliDate'));if(!parsed){toast('تاریخ شمسی را به شکل ۱۴۰۵/۰۱/۰۱ وارد کن');return}data.set('date',parsed)}callback(data);closeModal()}}
 function closeModal(){$('#modalBackdrop').classList.remove('open')}
 $('#modalBackdrop').onclick=e=>{if(e.target.id==='modalBackdrop')closeModal()};
-function addTaskModal(date=selectedDate){selectedDate=date;openModal('افزودن کار',taskFormFields({date,priority:'medium'}),'ثبت کار',f=>{tasks.unshift({id:uid(),title:f.get('title').trim(),date:f.get('date'),priority:f.get('priority'),status:''});save();toast('کار ثبت شد')})}
-function editTask(id){const t=tasks.find(x=>x.id===id);if(!t)return;openModal('ویرایش کار',taskFormFields(t),'ذخیره تغییرات',f=>{Object.assign(t,{title:f.get('title').trim(),date:f.get('date'),priority:f.get('priority')});save();toast('تغییرات ذخیره شد')})}
-$('#quickTaskForm').onsubmit=e=>{e.preventDefault();const title=$('#quickTask').value.trim();if(!title)return;tasks.unshift({id:uid(),title,date:isoDate(new Date()),priority:'medium',status:''});$('#quickTask').value='';save();toast('کار اضافه شد')};
-$('#taskForm').onsubmit=e=>{e.preventDefault();const title=$('#taskInput').value.trim();if(!title)return;tasks.unshift({id:uid(),title,date:selectedDate,priority:'medium',status:''});$('#taskInput').value='';save();toast('کار ثبت شد')};
+function addTaskModal(date=selectedDate,initial={}){selectedDate=date;openModal('افزودن کار',taskFormFields({...initial,date,priority:initial.priority||'medium'}),'ثبت کار',f=>{tasks.unshift({id:uid(),title:f.get('title').trim(),description:f.get('description'),date:f.get('date'),priority:f.get('priority'),status:''});save();toast('کار ثبت شد')})}
+function editTask(id){const t=tasks.find(x=>x.id===id);if(!t)return;openModal('ویرایش کار',taskFormFields(t),'ذخیره تغییرات',f=>{Object.assign(t,{title:f.get('title').trim(),description:f.get('description'),date:f.get('date'),priority:f.get('priority')});save();toast('تغییرات ذخیره شد')})}
+$('#dashboardAddTask').onclick=()=>addTaskModal(isoDate(new Date()));
+$('#taskForm').onsubmit=e=>{e.preventDefault();const title=$('#taskInput').value.trim();if(!title)return;addTaskModal(selectedDate,{title});$('#taskInput').value=''};
 $('#addNoteBtn').onclick=openNoteModal;$('#dashboardAddNote').onclick=openNoteModal;
-function openNoteModal(n=null){openModal(n?'ویرایش یادداشت':'یادداشت جدید',`<input class="field" name="title" placeholder="عنوان یادداشت" value="${esc(n?.title||'')}" required><input class="field" name="category" placeholder="دسته‌بندی" value="${esc(n?.category||'')}" ><textarea class="field" name="body" placeholder="متن یادداشت..." required>${esc(n?.body||'')}</textarea><label style="font-size:12px">رنگ یادداشت</label><input class="field" type="color" name="color" value="${esc(n?.color||'#efedff')}">`,'ذخیره یادداشت',f=>{const data={title:f.get('title').trim(),category:f.get('category').trim(),body:f.get('body'),color:f.get('color')};if(n)Object.assign(n,data);else notes.unshift({id:uid(),...data,pinned:false});save();toast('یادداشت ذخیره شد')})}
+function openNoteModal(n=null){openModal(n?'ویرایش یادداشت':'یادداشت جدید',`<input class="field" name="title" placeholder="عنوان یادداشت" value="${esc(n?.title||'')}" required><input class="field" name="category" placeholder="دسته‌بندی" value="${esc(n?.category||'')}"><textarea class="field" name="body" placeholder="متن یادداشت..." required>${esc(n?.body||'')}</textarea><label style="font-size:12px">رنگ یادداشت</label><input class="field" type="color" name="color" value="${esc(n?.color||'#efedff')}">`,'ذخیره یادداشت',f=>{const data={title:String(f.get('title')||'').trim(),category:String(f.get('category')||'').trim(),body:String(f.get('body')||''),color:f.get('color')||'#efedff'};if(!data.title||!data.body){toast('عنوان و متن یادداشت را وارد کن');return}if(n)Object.assign(n,data);else notes.unshift({id:uid(),...data,pinned:false,createdAt:Date.now()});try{localStorage.setItem('df_notes',JSON.stringify(notes));render();toast('یادداشت ذخیره شد')}catch(err){toast('فضای ذخیره‌سازی مرورگر کافی نیست')}})}
 function editNote(id){const n=notes.find(x=>x.id===id);if(n)openNoteModal(n)}
 function togglePin(id){const n=notes.find(x=>x.id===id);if(n){n.pinned=!n.pinned;save()}}
 $('#addReminderBtn').onclick=openReminderModal;$('#dashboardAddReminder').onclick=openReminderModal;
-function openReminderModal(){openModal('یادآوری جدید','<input class="field" name="title" placeholder="عنوان یادآوری" required><textarea class="field" name="body" placeholder="توضیحات یادآوری"></textarea><input class="field" type="datetime-local" name="date">','ثبت یادآوری',f=>{reminders.unshift({id:uid(),title:f.get('title').trim(),body:f.get('body'),date:f.get('date')});save();toast('یادآوری ثبت شد')})}
+function openReminderModal(){openModal('یادآوری جدید','<input class="field" name="title" placeholder="عنوان یادآوری" required><textarea class="field" name="body" placeholder="توضیحات یادآوری"></textarea><label style="font-size:12px;color:var(--muted)">تاریخ (شمسی)</label><input class="field persian-date" name="jalaliDate" placeholder="۱۴۰۵/۰۱/۰۱" inputmode="numeric"><label style="font-size:12px;color:var(--muted)">ساعت</label><input class="field" type="time" name="time">','ثبت یادآوری',f=>{const dateText=f.get('jalaliDate');let date='';if(dateText){date=jalaliPartsToDate(dateText);if(!date){toast('تاریخ شمسی معتبر نیست');return}}reminders.unshift({id:uid(),title:f.get('title').trim(),body:f.get('body'),date,time:f.get('time')||''});save();toast('یادآوری ثبت شد')})}
 $('#noteSearch').oninput=render;
 function showContent(title,body){$('#viewTitle').textContent=title;$('#viewContent').textContent=body||'متنی برای نمایش ثبت نشده است.';$('#viewBackdrop').classList.add('open')}
 function viewNote(id){const n=notes.find(x=>x.id===id);if(n)showContent(n.title,n.body)}
@@ -460,11 +498,11 @@ function renderReports(){
 }
 const oldSetTask=setTask;
 setTask=function(id,status){const t=tasks.find(x=>x.id===id);if(!t)return;t.status=t.status===status?'':status;if(t.status==='done')t.completedAt=isoDate(new Date());else delete t.completedAt;save()};
-function exportBackup(){const data={app:'DAYFLOW',version:2,exportedAt:new Date().toISOString(),tasks,notes,reminders,habits,theme};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`DAYFLOW-backup-${isoDate(new Date())}.json`;a.click();URL.revokeObjectURL(url);toast('فایل پشتیبان آماده شد')}
+function exportBackup(){const data={app:'DAYFLOW',version:3,exportedAt:new Date().toISOString(),tasks,notes,reminders,habits,theme,about:load('df_about',{})};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`DAYFLOW-backup-${isoDate(new Date())}.json`;a.click();URL.revokeObjectURL(url);toast('فایل پشتیبان آماده شد')}
 $('#exportBackup').onclick=exportBackup;
-$('#importBackup').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.tasks)||!Array.isArray(data.notes)||!Array.isArray(data.reminders))throw Error('invalid');if(!confirm('اطلاعات فعلی با نسخه پشتیبان جایگزین شود؟'))return;tasks=data.tasks;notes=data.notes;reminders=data.reminders;habits=Array.isArray(data.habits)?data.habits:[];if(data.theme==='dark'||data.theme==='light'){theme=data.theme;document.documentElement.dataset.theme=theme;localStorage.setItem('df_theme',theme)}save();toast('اطلاعات با موفقیت بازیابی شد')}catch(err){toast('فایل پشتیبان معتبر نیست')}finally{e.target.value=''}};
+$('#importBackup').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.tasks)||!Array.isArray(data.notes)||!Array.isArray(data.reminders))throw Error('invalid');if(!confirm('اطلاعات فعلی با نسخه پشتیبان جایگزین شود؟'))return;tasks=data.tasks;notes=data.notes;reminders=data.reminders;habits=Array.isArray(data.habits)?data.habits:[];if(data.about)localStorage.setItem('df_about',JSON.stringify(data.about));if(data.theme==='dark'||data.theme==='light'){theme=data.theme;document.documentElement.dataset.theme=theme;localStorage.setItem('df_theme',theme)}save();toast('اطلاعات با موفقیت بازیابی شد')}catch(err){toast('فایل پشتیبان معتبر نیست')}finally{e.target.value=''}};
 
-function navigate(page){$$('.section').forEach(s=>s.classList.toggle('active',s.id===page));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});if(page==='calendar'){renderCalendar();renderSelectedDay()}}
+function navigate(page){$$('.section').forEach(s=>s.classList.toggle('active',s.id===page));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#mobileMore')?.classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});if(page==='calendar'){renderCalendar();renderSelectedDay()}if(page==='about')renderAbout()}
 $$('[data-page]').forEach(b=>b.onclick=()=>navigate(b.dataset.page));$$('[data-goto]').forEach(b=>b.onclick=()=>navigate(b.dataset.goto));
 $('#themeToggle').onclick=()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;localStorage.setItem('df_theme',theme)};
 const now=new Date();$('#todayDate').textContent=jalali(now,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -472,6 +510,16 @@ const hour=now.getHours();$('#welcome').textContent=hour<12?'صبح بخیر!':h
 $$('[data-page="tasks"]').forEach(()=>{});$('#allTasks').insertAdjacentHTML('beforebegin',`<div class="filter-row"><button class="filter-chip active" data-filter="all">همه</button><button class="filter-chip" data-filter="open">در انتظار</button><button class="filter-chip" data-filter="done">انجام‌شده</button><button class="filter-chip" data-filter="overdue">عقب‌افتاده</button><button class="filter-chip" id="moveOverdue">انتقال عقب‌افتاده‌ها به امروز</button></div>`);
 $$('[data-filter]').forEach(b=>b.onclick=()=>{taskFilter=b.dataset.filter;$$('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});
 $('#moveOverdue').onclick=()=>{const today=isoDate(new Date()),late=tasks.filter(t=>t.date&&t.date<today&&t.status!=='done'&&t.status!=='skipped');if(!late.length)return toast('کار عقب‌افتاده‌ای وجود ندارد');if(!confirm(`${fa(late.length)} کار عقب‌افتاده به امروز منتقل شود؟`))return;late.forEach(t=>t.date=today);save();toast('کارهای عقب‌افتاده به امروز منتقل شدند')};
+
+// منوی همبرگری موبایل و ناوبری بخش‌ها
+$('#mobileMoreBtn').onclick=()=>$('#mobileMore').classList.toggle('open');
+document.addEventListener('click',e=>{if(!e.target.closest('#mobileMore')&&!e.target.closest('#mobileMoreBtn'))$('#mobileMore').classList.remove('open')});
+// مشخصات بخش درباره ما
+function renderAbout(){const a=load('df_about',{});$('#aboutName').value=a.name||'';$('#aboutRole').value=a.role||'';$('#aboutEmail').value=a.email||'';$('#aboutPhone').value=a.phone||'';$('#aboutBio').value=a.bio||'';if(a.photo)$('#aboutPhotoBox').innerHTML=`<img src="${a.photo}" alt="تصویر پروفایل">`;$('#aboutContact').textContent=[a.email,a.phone].filter(Boolean).join('  |  ')||'هنوز راه ارتباطی ثبت نشده است.'}
+$('#saveAbout').onclick=()=>{const a={...load('df_about',{}),name:$('#aboutName').value.trim(),role:$('#aboutRole').value.trim(),email:$('#aboutEmail').value.trim(),phone:$('#aboutPhone').value.trim(),bio:$('#aboutBio').value.trim()};try{localStorage.setItem('df_about',JSON.stringify(a));renderAbout();toast('مشخصات ذخیره شد')}catch(e){toast('ذخیره‌سازی انجام نشد')}};
+$('#aboutPhoto').onchange=e=>{const file=e.target.files[0];if(!file)return;if(file.size>1500000){toast('حجم تصویر باید کمتر از ۱.۵ مگابایت باشد');return}const reader=new FileReader();reader.onload=()=>{const a=load('df_about',{});a.photo=reader.result;try{localStorage.setItem('df_about',JSON.stringify(a));renderAbout();toast('تصویر پروفایل ذخیره شد')}catch(err){toast('حجم تصویر برای ذخیره‌سازی زیاد است')}};reader.readAsDataURL(file)};
+renderAbout();
+
 render();
 </script>
 
