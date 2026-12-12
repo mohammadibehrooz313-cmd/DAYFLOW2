@@ -494,7 +494,7 @@ function addTaskModal(date=selectedDate,initial={}){selectedDate=date;openModal(
 function editTask(id){const t=tasks.find(x=>x.id===id);if(!t)return;openModal('ویرایش کار',taskFormFields(t),'ذخیره تغییرات',f=>{Object.assign(t,{title:f.get('title').trim(),description:f.get('description'),date:f.get('date'),priority:f.get('priority')});save();toast('تغییرات ذخیره شد')})}
 $('#dashboardAddTask').onclick=()=>addTaskModal(isoDate(new Date()));
 $('#taskForm').onsubmit=e=>{e.preventDefault();const title=$('#taskInput').value.trim();if(!title)return;addTaskModal(selectedDate,{title});$('#taskInput').value=''};
-$('#addNoteBtn').onclick=openNoteModal;$('#dashboardAddNote').onclick=openNoteModal;
+$('#addNoteBtn').onclick=()=>openNoteModal();$('#dashboardAddNote').onclick=()=>openNoteModal();
 function openNoteModal(n=null){
  const color=/^#[0-9a-fA-F]{6}$/.test(n?.color||'')?n.color:'#efedff';
  openModal(n?'ویرایش یادداشت':'یادداشت جدید',
